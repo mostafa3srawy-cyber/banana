@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#0F4C5C" stroke="#E5E7EB" stroke-width="6"/>
+  <g transform="translate(256 178) scale(1.12)">
+      <path d="M-64 42 L-54 -26 L-18 8 L0 -46 L18 8 L54 -26 L64 42 Z" fill="#E3B23C"/>
+      <rect x="-64" y="48" width="128" height="16" rx="8" fill="#F8F4E3"/>
+      <circle cx="0" cy="-58" r="10" fill="#F8F4E3"/>
+  </g>
+  <text x="256" y="348" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="900" font-size="34" fill="#FFFFFF">سخمت هوتيل ومطعم</text>
+  <rect x="176" y="376" width="160" height="6" rx="3" fill="#F8F4E3"/>
+  <text x="256" y="422" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="2.5" fill="#F3E5AB">SEKHMET</text>
+</svg>

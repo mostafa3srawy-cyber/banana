@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="c67"><rect x="4" y="4" width="504" height="504" rx="92"/></clipPath>
+  </defs>
+  <g clip-path="url(#c67)">
+    <rect x="4" y="4" width="504" height="504" fill="#FFFFFF"/>
+    <path d="M0 310 L512 278 V512 H0 Z" fill="#0369A1"/>
+  </g>
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="none" stroke="#E5E7EB" stroke-width="6"/>
+  <g transform="translate(256 158) scale(0.96)">
+      <circle cx="0" cy="-54" r="16" fill="none" stroke="#0369A1" stroke-width="10"/>
+      <line x1="0" y1="-38" x2="0" y2="56" stroke="#0369A1" stroke-width="11" stroke-linecap="round"/>
+      <line x1="-38" y1="-12" x2="38" y2="-12" stroke="#0EA5E9" stroke-width="10" stroke-linecap="round"/>
+      <path d="M-56 18 C-52 54 -24 64 0 64 C24 64 52 54 56 18" fill="none" stroke="#0369A1" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <text x="256" y="388" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="900" font-size="46" fill="#FFFFFF">الحلقة</text>
+  <text x="256" y="442" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="2" fill="#FFFFFF" opacity="0.88">EL HALQA</text>
+</svg>

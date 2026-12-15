@@ -1,0 +1,1118 @@
+{
+ "Appetizers": {
+  "file": "Appetizers.jpg",
+  "lang": "both"
+ },
+ "Appetizers / المقبلات": {
+  "file": "Appetizers - المقبلات.jpg",
+  "lang": "ar"
+ },
+ "Baby": {
+  "file": "Baby.jpg",
+  "lang": "en"
+ },
+ "Bakery": {
+  "file": "Bakery.jpg",
+  "lang": "en"
+ },
+ "Beef Burger": {
+  "file": "Beef Burger.jpg",
+  "lang": "both"
+ },
+ "Beverages": {
+  "file": "Beverages.jpg",
+  "lang": "en"
+ },
+ "Breakfast": {
+  "file": "Breakfast.jpg",
+  "lang": "both"
+ },
+ "CREAM": {
+  "file": "CREAM.jpg",
+  "lang": "en"
+ },
+ "Candy & Gums": {
+  "file": "Candy & Gums.jpg",
+  "lang": "en"
+ },
+ "Charcoal grills": {
+  "file": "Charcoal Grills.jpg",
+  "lang": "en"
+ },
+ "Chocolate": {
+  "file": "Chocolate.jpg",
+  "lang": "en"
+ },
+ "Cocktails": {
+  "file": "Cocktails.jpg",
+  "lang": "both"
+ },
+ "Coffee": {
+  "file": "Coffee.jpg",
+  "lang": "en"
+ },
+ "Coffee beverage": {
+  "file": "Coffee beverage.jpg",
+  "lang": "both"
+ },
+ "Coffee frappe": {
+  "file": "Coffee frappe.jpg",
+  "lang": "both"
+ },
+ "Dairy": {
+  "file": "Dairy.jpg",
+  "lang": "en"
+ },
+ "Deodorants": {
+  "file": "Deodorants.jpg",
+  "lang": "en"
+ },
+ "Dessert": {
+  "file": "Dessert.jpg",
+  "lang": "both"
+ },
+ "Desserts": {
+  "file": "Desserts.jpg",
+  "lang": "both"
+ },
+ "Dishwashing": {
+  "file": "Dishwashing.jpg",
+  "lang": "en"
+ },
+ "Drinks": {
+  "file": "Drinks.jpg",
+  "lang": "both"
+ },
+ "Espresso": {
+  "file": "Espresso.jpg",
+  "lang": "both"
+ },
+ "Extra": {
+  "file": "Extra.jpg",
+  "lang": "both"
+ },
+ "Extra & Drinks (English Menu)": {
+  "file": "Extra & Drinks (English Menu).jpg",
+  "lang": "both"
+ },
+ "Extras": {
+  "file": "Extras.jpg",
+  "lang": "both"
+ },
+ "Feasts / الولائم": {
+  "file": "Feasts - الولائم.jpg",
+  "lang": "ar"
+ },
+ "Food served on a mini grill / شوايات مكس سوبر": {
+  "file": "Food served on a mini grill - شوايات مكس سوبر.jpg",
+  "lang": "ar"
+ },
+ "Fresh Juices": {
+  "file": "Fresh Juices.jpg",
+  "lang": "both"
+ },
+ "Fresh drinks": {
+  "file": "Fresh drinks.jpg",
+  "lang": "both"
+ },
+ "Frozen Food": {
+  "file": "Frozen Food.jpg",
+  "lang": "en"
+ },
+ "Grill": {
+  "file": "Grill.jpg",
+  "lang": "both"
+ },
+ "Grilled food / المشويات": {
+  "file": "Grilled food - المشويات.jpg",
+  "lang": "ar"
+ },
+ "Hair care": {
+  "file": "Hair Care.jpg",
+  "lang": "en"
+ },
+ "Hot Drinks": {
+  "file": "Hot Drinks.jpg",
+  "lang": "en"
+ },
+ "Hot Drinks / مشروبات ساخنة": {
+  "file": "Hot Drinks - مشروبات ساخنة.jpg",
+  "lang": "ar"
+ },
+ "Hotdog": {
+  "file": "Hotdog.jpg",
+  "lang": "both"
+ },
+ "Ice freddo": {
+  "file": "Ice freddo.jpg",
+  "lang": "both"
+ },
+ "Loaded Fries": {
+  "file": "Loaded Fries.jpg",
+  "lang": "both"
+ },
+ "Meals": {
+  "file": "Meals.jpg",
+  "lang": "both"
+ },
+ "Medical supplies": {
+  "file": "Medical Supplies.jpg",
+  "lang": "en"
+ },
+ "Metro Delights": {
+  "file": "Metro Delights.jpg",
+  "lang": "both"
+ },
+ "Milkshake": {
+  "file": "Milkshake.jpg",
+  "lang": "both"
+ },
+ "New Items": {
+  "file": "New Items.jpg",
+  "lang": "both"
+ },
+ "Non-Coffee": {
+  "file": "Non-Coffee.jpg",
+  "lang": "both"
+ },
+ "Oral and dental care": {
+  "file": "Oral and dental care.jpg",
+  "lang": "en"
+ },
+ "Oral care": {
+  "file": "Oral Care.jpg",
+  "lang": "en"
+ },
+ "Paper products": {
+  "file": "Paper Products.jpg",
+  "lang": "en"
+ },
+ "Pasta": {
+  "file": "Pasta.jpg",
+  "lang": "both"
+ },
+ "Pastries": {
+  "file": "Pastries.jpg",
+  "lang": "en"
+ },
+ "Pens": {
+  "file": "Pens.jpg",
+  "lang": "en"
+ },
+ "Pet supplies": {
+  "file": "Pet Supplies.jpg",
+  "lang": "en"
+ },
+ "Rice": {
+  "file": "Rice.jpg",
+  "lang": "en"
+ },
+ "Salads / السلطات": {
+  "file": "Salads - السلطات.jpg",
+  "lang": "ar"
+ },
+ "Sandwiches": {
+  "file": "Sandwiches.jpg",
+  "lang": "both"
+ },
+ "Sauces": {
+  "file": "Sauces.jpg",
+  "lang": "both"
+ },
+ "Shrimp": {
+  "file": "Shrimp.jpg",
+  "lang": "both"
+ },
+ "Sides & Desserts": {
+  "file": "Sides & Desserts.jpg",
+  "lang": "en"
+ },
+ "Skin care": {
+  "file": "Skin Care.jpg",
+  "lang": "en"
+ },
+ "Snacks & sweets": {
+  "file": "Snacks & Sweets.jpg",
+  "lang": "en"
+ },
+ "Soda & Smoothie": {
+  "file": "Soda & Smoothie.jpg",
+  "lang": "both"
+ },
+ "Soups": {
+  "file": "Soups.jpg",
+  "lang": "both"
+ },
+ "Soups / الشرب": {
+  "file": "Soups - الشرب.jpg",
+  "lang": "ar"
+ },
+ "Starter Platter": {
+  "file": "Starter Platter.jpg",
+  "lang": "both"
+ },
+ "Starters": {
+  "file": "Starters.jpg",
+  "lang": "both"
+ },
+ "Syrian Bread (English Menu)": {
+  "file": "Syrian Bread (English Menu).jpg",
+  "lang": "both"
+ },
+ "Tagines": {
+  "file": "Tagines.jpg",
+  "lang": "both"
+ },
+ "Tea & Coffee": {
+  "file": "Tea & Coffee.jpg",
+  "lang": "both"
+ },
+ "Tea & coffee": {
+  "file": "Hot Drinks.jpg",
+  "lang": "en"
+ },
+ "Tea & herbs": {
+  "file": "Tea.jpg",
+  "lang": "en"
+ },
+ "The Crepes (English Menu)": {
+  "file": "The Crepes (English Menu).jpg",
+  "lang": "both"
+ },
+ "Variety Sandwiches": {
+  "file": "Variety Sandwiches.jpg",
+  "lang": "en"
+ },
+ "Vitamins & supplements": {
+  "file": "vitamins & supplements.jpg",
+  "lang": "en"
+ },
+ "Water & Soft Drinks": {
+  "file": "Water & Soft Drinks.jpg",
+  "lang": "both"
+ },
+ "Women": {
+  "file": "Women.jpg",
+  "lang": "en"
+ },
+ "آيس كريم": {
+  "file": "آيس كريم.jpg",
+  "lang": "ar"
+ },
+ "أجبان": {
+  "file": "أجبان.jpg",
+  "lang": "ar"
+ },
+ "أجهزة قياس": {
+  "file": "أجهزة قياس.jpg",
+  "lang": "ar"
+ },
+ "أدوية أمراض مزمنة": {
+  "file": "أدوية أمراض مزمنة.jpg",
+  "lang": "ar"
+ },
+ "أدوية عيون وأنف وأذن": {
+  "file": "أدوية عيون وأنف وأذن.jpg",
+  "lang": "ar"
+ },
+ "أدوية موضعية وكريمات": {
+  "file": "أدوية موضعية وكريمات.jpg",
+  "lang": "ar"
+ },
+ "أرز وإضافات": {
+  "file": "أرز وإضافات.jpg",
+  "lang": "ar"
+ },
+ "أرز ومكرونة": {
+  "file": "أرز ومكرونة.jpg",
+  "lang": "ar"
+ },
+ "أسماك": {
+  "file": "أسماك.jpg",
+  "lang": "ar"
+ },
+ "أسماك طازة": {
+  "file": "أسماك طازة.jpg",
+  "lang": "ar"
+ },
+ "أطباق آسيوية": {
+  "file": "أطباق آسيوية.jpg",
+  "lang": "ar"
+ },
+ "أطباق إضافية": {
+  "file": "أطباق إضافية.jpg",
+  "lang": "ar"
+ },
+ "أطباق بندق": {
+  "file": "أطباق بندق.jpg",
+  "lang": "ar"
+ },
+ "أطباق شرقية": {
+  "file": "أطباق شرقية.jpg",
+  "lang": "ar"
+ },
+ "أطباق عالمية": {
+  "file": "أطباق عالمية.jpg",
+  "lang": "ar"
+ },
+ "أطباق مصرية": {
+  "file": "أطباق مصرية.jpg",
+  "lang": "ar"
+ },
+ "أطفال": {
+  "file": "أطفال.jpg",
+  "lang": "ar"
+ },
+ "أكلات شرقية": {
+  "file": "أكلات شرقية.jpg",
+  "lang": "ar"
+ },
+ "أكلات شعبية مصرية": {
+  "file": "أكلات شعبية مصرية.jpg",
+  "lang": "ar"
+ },
+ "ألبان وأجبان": {
+  "file": "ألبان وأجبان.jpg",
+  "lang": "ar"
+ },
+ "ألبان وبيض": {
+  "file": "ألبان وبيض.jpg",
+  "lang": "ar"
+ },
+ "إسعافات أولية": {
+  "file": "إسعافات أولية.jpg",
+  "lang": "ar"
+ },
+ "إسعافات أولية ومطهرات": {
+  "file": "إسعافات أولية ومطهرات.jpg",
+  "lang": "ar"
+ },
+ "إسهال وإمساك": {
+  "file": "إسهال وإمساك.jpg",
+  "lang": "ar"
+ },
+ "إضافات": {
+  "file": "إضافات.jpg",
+  "lang": "ar"
+ },
+ "إنجلش كيك": {
+  "file": "إنجلش كيك.jpg",
+  "lang": "ar"
+ },
+ "الأرز بسمتي": {
+  "file": "الأرز بسمتي.jpg",
+  "lang": "ar"
+ },
+ "الأسماك": {
+  "file": "الأسماك.jpg",
+  "lang": "ar"
+ },
+ "الأطباق الجانبية": {
+  "file": "الأطباق الجانبية.jpg",
+  "lang": "ar"
+ },
+ "الأطباق الجانبية والإضافات": {
+  "file": "الأطباق الجانبية والإضافات.jpg",
+  "lang": "ar"
+ },
+ "الأطباق الرئيسية": {
+  "file": "الأطباق الرئيسية.jpg",
+  "lang": "ar"
+ },
+ "الإضافات": {
+  "file": "الإضافات.jpg",
+  "lang": "ar"
+ },
+ "الإضافات والحلو": {
+  "file": "الإضافات والحلو.jpg",
+  "lang": "ar"
+ },
+ "الإفطار": {
+  "file": "الإفطار.jpg",
+  "lang": "ar"
+ },
+ "البرجر والراب": {
+  "file": "البرجر والراب.jpg",
+  "lang": "ar"
+ },
+ "البيتزا": {
+  "file": "البيتزا.jpg",
+  "lang": "ar"
+ },
+ "التوفير والأطفال": {
+  "file": "التوفير والأطفال.jpg",
+  "lang": "ar"
+ },
+ "الحلو": {
+  "file": "الحلو.jpg",
+  "lang": "ar"
+ },
+ "الحلو والمشروبات": {
+  "file": "الحلو والمشروبات.jpg",
+  "lang": "ar"
+ },
+ "الحلويات": {
+  "file": "الحلويات.jpg",
+  "lang": "ar"
+ },
+ "الحواوشي": {
+  "file": "الحواوشي.jpg",
+  "lang": "ar"
+ },
+ "الحواوشي والمكرونة": {
+  "file": "الحواوشي والمكرونة.jpg",
+  "lang": "ar"
+ },
+ "الخضار (نباتي)": {
+  "file": "الخضار (نباتي).jpg",
+  "lang": "ar"
+ },
+ "الدجاج": {
+  "file": "الدجاج.jpg",
+  "lang": "ar"
+ },
+ "الساندويتشات": {
+  "file": "الساندويتشات.jpg",
+  "lang": "ar"
+ },
+ "السلطات": {
+  "file": "السلطات.jpg",
+  "lang": "ar"
+ },
+ "السندوتشات": {
+  "file": "السندوتشات.jpg",
+  "lang": "ar"
+ },
+ "الشاورما السوري": {
+  "file": "الشاورما السوري.jpg",
+  "lang": "ar"
+ },
+ "الشوربات": {
+  "file": "الشوربات.jpg",
+  "lang": "ar"
+ },
+ "الشوربة": {
+  "file": "الشوربة.jpg",
+  "lang": "ar"
+ },
+ "الصوصات": {
+  "file": "الصوصات.jpg",
+  "lang": "ar"
+ },
+ "الطواجن": {
+  "file": "الطواجن.jpg",
+  "lang": "ar"
+ },
+ "العصائر الطازجة": {
+  "file": "العصائر الطازجة.jpg",
+  "lang": "ar"
+ },
+ "العناية الشخصية": {
+  "file": "العناية الشخصية.jpg",
+  "lang": "ar"
+ },
+ "العناية المنزلية": {
+  "file": "العناية المنزلية.jpg",
+  "lang": "ar"
+ },
+ "العناية بالبشرة": {
+  "file": "عناية بالبشرة.jpg",
+  "lang": "ar"
+ },
+ "العناية بالحيوانات الأليفة": {
+  "file": "العناية بالحيوانات الأليفة.jpg",
+  "lang": "ar"
+ },
+ "العناية بالشعر": {
+  "file": "عناية بالشعر.jpg",
+  "lang": "ar"
+ },
+ "الفتة": {
+  "file": "الفتة.jpg",
+  "lang": "ar"
+ },
+ "الفروج المشوي": {
+  "file": "الفروج المشوي.jpg",
+  "lang": "ar"
+ },
+ "الفطائر": {
+  "file": "الفطائر.jpg",
+  "lang": "ar"
+ },
+ "الكريب": {
+  "file": "الكريب.jpg",
+  "lang": "ar"
+ },
+ "الكساديا": {
+  "file": "الكساديا.jpg",
+  "lang": "ar"
+ },
+ "الكشرى": {
+  "file": "الكشرى.jpg",
+  "lang": "ar"
+ },
+ "الكشري": {
+  "file": "الكشري.jpg",
+  "lang": "ar"
+ },
+ "الكشري والطواجن": {
+  "file": "الكشري والطواجن.jpg",
+  "lang": "ar"
+ },
+ "الكوكتيلات": {
+  "file": "الكوكتيلات.jpg",
+  "lang": "ar"
+ },
+ "اللحوم": {
+  "file": "اللحوم.jpg",
+  "lang": "ar"
+ },
+ "اللوكس": {
+  "file": "اللوكس.jpg",
+  "lang": "ar"
+ },
+ "الماريا": {
+  "file": "الماريا.jpg",
+  "lang": "ar"
+ },
+ "المشروبات": {
+  "file": "المشروبات.jpg",
+  "lang": "ar"
+ },
+ "المشروبات الباردة والمياه": {
+  "file": "المشروبات الباردة والمياه.jpg",
+  "lang": "ar"
+ },
+ "المشروبات الساخنة": {
+  "file": "المشروبات الساخنة.jpg",
+  "lang": "ar"
+ },
+ "المشويات والطواجن": {
+  "file": "المشويات والطواجن.jpg",
+  "lang": "ar"
+ },
+ "المعكرونة": {
+  "file": "المعكرونة.jpg",
+  "lang": "ar"
+ },
+ "المقبلات الباردة": {
+  "file": "المقبلات الباردة.jpg",
+  "lang": "ar"
+ },
+ "المقبلات الساخنة": {
+  "file": "المقبلات الساخنة.jpg",
+  "lang": "ar"
+ },
+ "المكرونات": {
+  "file": "المكرونات.jpg",
+  "lang": "ar"
+ },
+ "الوجبات": {
+  "file": "الوجبات.jpg",
+  "lang": "ar"
+ },
+ "الوجبات الخفيفة": {
+  "file": "الوجبات الخفيفة.jpg",
+  "lang": "ar"
+ },
+ "الوجبات العائلية": {
+  "file": "الوجبات العائلية.jpg",
+  "lang": "ar"
+ },
+ "الوجبات الغربي": {
+  "file": "الوجبات الغربي.jpg",
+  "lang": "ar"
+ },
+ "الوجبات الفردية": {
+  "file": "الوجبات الفردية.jpg",
+  "lang": "ar"
+ },
+ "برجر": {
+  "file": "برجر وساندويتشات.jpg",
+  "lang": "ar"
+ },
+ "برجر وفرايد تشيكن": {
+  "file": "برجر وفرايد تشيكن.jpg",
+  "lang": "ar"
+ },
+ "برد وأنفلونزا": {
+  "file": "برد وأنفلونزا.jpg",
+  "lang": "ar"
+ },
+ "بسكويت وشوكولاتة": {
+  "file": "بسكويت وشوكولاتة.jpg",
+  "lang": "ar"
+ },
+ "بقالة وأساسيات": {
+  "file": "بقالة وأساسيات.jpg",
+  "lang": "ar"
+ },
+ "بيتزا": {
+  "file": "بيتزا.jpg",
+  "lang": "ar"
+ },
+ "بيتزا (حجم كبير)": {
+  "file": "بيتزا (حجم كبير).jpg",
+  "lang": "ar"
+ },
+ "بيتي فور وكحك": {
+  "file": "بيتي فور وكحك.jpg",
+  "lang": "ar"
+ },
+ "بيض ولحوم ومصنعات": {
+  "file": "بيض ولحوم ومصنعات.jpg",
+  "lang": "ar"
+ },
+ "تجهيزات": {
+  "file": "تجهيزات.jpg",
+  "lang": "ar"
+ },
+ "تورت": {
+  "file": "تورت.jpg",
+  "lang": "ar"
+ },
+ "تورت وكيك": {
+  "file": "تورت وكيك.jpg",
+  "lang": "ar"
+ },
+ "جاتوه قطع": {
+  "file": "جاتوه قطع.jpg",
+  "lang": "ar"
+ },
+ "حساسية": {
+  "file": "حساسية.jpg",
+  "lang": "ar"
+ },
+ "حلاقة وعناية رجالية": {
+  "file": "حلاقة وعناية رجالية.jpg",
+  "lang": "ar"
+ },
+ "حلو": {
+  "file": "حلو.jpg",
+  "lang": "ar"
+ },
+ "حلوى": {
+  "file": "حلوى.jpg",
+  "lang": "ar"
+ },
+ "حلويات": {
+  "file": "حلويات.jpg",
+  "lang": "ar"
+ },
+ "حلويات بلدية": {
+  "file": "حلويات بلدية.jpg",
+  "lang": "ar"
+ },
+ "حلويات خفيفة": {
+  "file": "حلويات خفيفة.jpg",
+  "lang": "ar"
+ },
+ "حلويات شرقية": {
+  "file": "حلويات شرقية.jpg",
+  "lang": "ar"
+ },
+ "حلويات ومشروبات": {
+  "file": "حلويات ومشروبات.jpg",
+  "lang": "ar"
+ },
+ "خضار": {
+  "file": "خضار.jpg",
+  "lang": "ar"
+ },
+ "خضار وفاكهة": {
+  "file": "خضار وفاكهة.jpg",
+  "lang": "ar"
+ },
+ "خضار وفاكهة طازجة": {
+  "file": "خضار وفاكهة طازجة.jpg",
+  "lang": "ar"
+ },
+ "دنيا أم علي": {
+  "file": "دنيا أم علي.jpg",
+  "lang": "ar"
+ },
+ "دنيا الأرز": {
+  "file": "دنيا الأرز.jpg",
+  "lang": "ar"
+ },
+ "دنيا القشطوطة": {
+  "file": "دنيا القشطوطة.jpg",
+  "lang": "ar"
+ },
+ "دنيا الكشري": {
+  "file": "دنيا الكشري.jpg",
+  "lang": "ar"
+ },
+ "دنيا دبي والكيك": {
+  "file": "دنيا دبي والكيك.jpg",
+  "lang": "ar"
+ },
+ "دواجن": {
+  "file": "دواجن.jpg",
+  "lang": "ar"
+ },
+ "ساندوتشات": {
+  "file": "ساندوتشات.jpg",
+  "lang": "ar"
+ },
+ "ساندوتشات وسناكس": {
+  "file": "ساندوتشات وسناكس.jpg",
+  "lang": "ar"
+ },
+ "سناكس وبسكويت": {
+  "file": "سناكس وبسكويت.jpg",
+  "lang": "ar"
+ },
+ "سندوتش الغربي": {
+  "file": "سندوتش الغربي.jpg",
+  "lang": "ar"
+ },
+ "سندوتشات بندق": {
+  "file": "سندوتشات بندق.jpg",
+  "lang": "ar"
+ },
+ "سوشي": {
+  "file": "سوشي.jpg",
+  "lang": "ar"
+ },
+ "شاورما وزن": {
+  "file": "شاورما وزن.jpg",
+  "lang": "ar"
+ },
+ "شاي وقهوة": {
+  "file": "شاي وقهوة.jpg",
+  "lang": "ar"
+ },
+ "شوربة": {
+  "file": "شوربة.jpg",
+  "lang": "ar"
+ },
+ "شيشة": {
+  "file": "شيشة.jpg",
+  "lang": "ar"
+ },
+ "صحة جنسية وتنظيم أسرة": {
+  "file": "صحة جنسية وتنظيم أسرة.jpg",
+  "lang": "ar"
+ },
+ "صلصات وبهارات ومربى": {
+  "file": "صلصات وبهارات ومربى.jpg",
+  "lang": "ar"
+ },
+ "عرض كل يوم": {
+  "file": "عرض كل يوم.jpg",
+  "lang": "ar"
+ },
+ "عروض البرجر": {
+  "file": "عروض البرجر.jpg",
+  "lang": "ar"
+ },
+ "عصائر طازة": {
+  "file": "عصائر طازة.jpg",
+  "lang": "ar"
+ },
+ "عصائر مشكلة": {
+  "file": "عصائر مشكلة.jpg",
+  "lang": "ar"
+ },
+ "عناية بالبشرة": {
+  "file": "عناية بالبشرة.jpg",
+  "lang": "ar"
+ },
+ "عناية بالشعر": {
+  "file": "عناية بالشعر.jpg",
+  "lang": "ar"
+ },
+ "عناية بالفم": {
+  "file": "عناية بالفم.jpg",
+  "lang": "ar"
+ },
+ "عناية بالفم والأسنان": {
+  "file": "عناية بالفم والأسنان.jpg",
+  "lang": "ar"
+ },
+ "عناية شخصية": {
+  "file": "عناية شخصية.jpg",
+  "lang": "ar"
+ },
+ "عناية شخصية ومنزلية": {
+  "file": "عناية شخصية ومنزلية.jpg",
+  "lang": "ar"
+ },
+ "عناية نسائية وأمومة": {
+  "file": "عناية نسائية وأمومة.jpg",
+  "lang": "ar"
+ },
+ "عناية وتجميل": {
+  "file": "عناية وتجميل.jpg",
+  "lang": "ar"
+ },
+ "عناية ومطهرات": {
+  "file": "عناية ومطهرات.jpg",
+  "lang": "ar"
+ },
+ "عيش سوري": {
+  "file": "عيش سوري.jpg",
+  "lang": "ar"
+ },
+ "غازات وانتفاخ": {
+  "file": "غازات وانتفاخ.jpg",
+  "lang": "ar"
+ },
+ "فسيخ ورنجة": {
+  "file": "فسيخ ورنجة.jpg",
+  "lang": "ar"
+ },
+ "فطار": {
+  "file": "فطار.jpg",
+  "lang": "ar"
+ },
+ "فطار بلدي": {
+  "file": "فطار بلدي.jpg",
+  "lang": "ar"
+ },
+ "فطير ومعجنات": {
+  "file": "فطير ومعجنات.jpg",
+  "lang": "ar"
+ },
+ "فول وطعمية": {
+  "file": "فول وطعمية.jpg",
+  "lang": "ar"
+ },
+ "فيتامينات ومكملات": {
+  "file": "فيتامينات ومكملات.jpg",
+  "lang": "ar"
+ },
+ "قسم السلطات": {
+  "file": "قسم السلطات.jpg",
+  "lang": "ar"
+ },
+ "قسم السندوتشات": {
+  "file": "قسم السندوتشات.jpg",
+  "lang": "ar"
+ },
+ "قسم الطواجن": {
+  "file": "قسم الطواجن.jpg",
+  "lang": "ar"
+ },
+ "قسم الفتة": {
+  "file": "قسم الفتة.jpg",
+  "lang": "ar"
+ },
+ "قسم الفراخ": {
+  "file": "قسم الفراخ.jpg",
+  "lang": "ar"
+ },
+ "قسم اللحوم": {
+  "file": "قسم اللحوم.jpg",
+  "lang": "ar"
+ },
+ "قسم المطبخ": {
+  "file": "قسم المطبخ.jpg",
+  "lang": "ar"
+ },
+ "قسم الوجبات": {
+  "file": "قسم الوجبات.jpg",
+  "lang": "ar"
+ },
+ "قطع حلويات": {
+  "file": "قطع حلويات.jpg",
+  "lang": "ar"
+ },
+ "قهوة ومشروبات ساخنة": {
+  "file": "قهوة ومشروبات ساخنة.jpg",
+  "lang": "ar"
+ },
+ "كريب اسماك": {
+  "file": "كريب اسماك.jpg",
+  "lang": "ar"
+ },
+ "كريب جبن": {
+  "file": "كريب جبن.jpg",
+  "lang": "ar"
+ },
+ "كريب جبنة": {
+  "file": "كريب جبنة.jpg",
+  "lang": "ar"
+ },
+ "كريب فراخ": {
+  "file": "كريب فراخ.jpg",
+  "lang": "ar"
+ },
+ "كريب لحمة": {
+  "file": "كريب لحمة.jpg",
+  "lang": "ar"
+ },
+ "كريب مكس": {
+  "file": "كريب مكس.jpg",
+  "lang": "ar"
+ },
+ "كريب وساندوتشات": {
+  "file": "كريب وساندوتشات.jpg",
+  "lang": "ar"
+ },
+ "كشري": {
+  "file": "كشري.jpg",
+  "lang": "ar"
+ },
+ "لبن وعصائر": {
+  "file": "لبن وعصائر.jpg",
+  "lang": "ar"
+ },
+ "لحوم": {
+  "file": "لحوم.jpg",
+  "lang": "ar"
+ },
+ "لحوم ودواجن": {
+  "file": "لحوم ودواجن.jpg",
+  "lang": "ar"
+ },
+ "لحوم ودواجن وأسماك طازجة": {
+  "file": "لحوم ودواجن وأسماك طازجة.jpg",
+  "lang": "ar"
+ },
+ "مجمدات": {
+  "file": "مجمدات.jpg",
+  "lang": "ar"
+ },
+ "مخبوزات": {
+  "file": "مخبوزات.jpg",
+  "lang": "ar"
+ },
+ "مخبوزات وعيش": {
+  "file": "مخبوزات وعيش.jpg",
+  "lang": "ar"
+ },
+ "مخبوزات ومجمدات": {
+  "file": "مخبوزات ومجمدات.jpg",
+  "lang": "ar"
+ },
+ "مستلزمات أطفال": {
+  "file": "مستلزمات أطفال.jpg",
+  "lang": "ar"
+ },
+ "مستلزمات المرضى": {
+  "file": "مستلزمات المرضى.jpg",
+  "lang": "ar"
+ },
+ "مستلزمات رياضية": {
+  "file": "مستلزمات رياضية.jpg",
+  "lang": "ar"
+ },
+ "مستلزمات طبية": {
+  "file": "مستلزمات طبية.jpg",
+  "lang": "ar"
+ },
+ "مستلزمات معملية": {
+  "file": "مستلزمات معملية.jpg",
+  "lang": "ar"
+ },
+ "مستلزمات منزلية": {
+  "file": "مستلزمات منزلية.jpg",
+  "lang": "ar"
+ },
+ "مسكنات وخوافض حرارة": {
+  "file": "مسكنات وخوافض حرارة.jpg",
+  "lang": "ar"
+ },
+ "مشاوي شرقية": {
+  "file": "مشاوي شرقية.jpg",
+  "lang": "ar"
+ },
+ "مشروبات": {
+  "file": "مشروبات.jpg",
+  "lang": "ar"
+ },
+ "مشروبات باردة": {
+  "file": "مشروبات باردة.jpg",
+  "lang": "ar"
+ },
+ "مشروبات وحلو": {
+  "file": "مشروبات وحلو.jpg",
+  "lang": "ar"
+ },
+ "مشويات": {
+  "file": "مشويات.jpg",
+  "lang": "ar"
+ },
+ "مشويات بلدي": {
+  "file": "مشويات بلدي.jpg",
+  "lang": "ar"
+ },
+ "مصنعات": {
+  "file": "مصنعات.jpg",
+  "lang": "ar"
+ },
+ "مضادات حيوية": {
+  "file": "مضادات حيوية.jpg",
+  "lang": "ar"
+ },
+ "معجنات": {
+  "file": "فطائر.jpg",
+  "lang": "ar"
+ },
+ "معدة وهضم": {
+  "file": "معدة وهضم.jpg",
+  "lang": "ar"
+ },
+ "معلبات وتوابل": {
+  "file": "معلبات وتوابل.jpg",
+  "lang": "ar"
+ },
+ "مقبلات": {
+  "file": "مقبلات.jpg",
+  "lang": "ar"
+ },
+ "مقبلات وسلطات": {
+  "file": "مقبلات وسلطات.jpg",
+  "lang": "ar"
+ },
+ "مكرونة": {
+  "file": "مكرونة.jpg",
+  "lang": "ar"
+ },
+ "منتجات": {
+  "file": "منتجات.jpg",
+  "lang": "ar"
+ },
+ "منظفات": {
+  "file": "منظفات.jpg",
+  "lang": "ar"
+ },
+ "منظفات ومنزل": {
+  "file": "منظفات ومنزل.jpg",
+  "lang": "ar"
+ },
+ "مياه ومشروبات غازية": {
+  "file": "مياه ومشروبات غازية.jpg",
+  "lang": "ar"
+ },
+ "ميكسات": {
+  "file": "ميكسات.jpg",
+  "lang": "ar"
+ },
+ "وافل وكريب": {
+  "file": "وافل وكريب.jpg",
+  "lang": "ar"
+ },
+ "واقي شمس": {
+  "file": "واقي شمس.jpg",
+  "lang": "ar"
+ },
+ "وجبات": {
+  "file": "وجبات.jpg",
+  "lang": "ar"
+ },
+ "وجبات بندق": {
+  "file": "وجبات بندق.jpg",
+  "lang": "ar"
+ },
+ "وجبات شاورما": {
+  "file": "وجبات شاورما.jpg",
+  "lang": "ar"
+ },
+ "وجبات عائلية": {
+  "file": "وجبات عائلية.jpg",
+  "lang": "ar"
+ }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#15803D" stroke="#E5E7EB" stroke-width="6"/>
+  <rect x="38" y="38" width="436" height="436" rx="64" fill="none" stroke="#FACC15" stroke-width="6"/>
+  <rect x="52" y="52" width="408" height="408" rx="54" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+  <g transform="translate(256 180) scale(0.92)">
+      <path d="M-74 -48 H-46 L-24 28 H54 L70 -26 H-38" fill="none" stroke="#FACC15" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="-14" cy="54" r="14" fill="#FFFFFF"/>
+      <circle cx="44" cy="54" r="14" fill="#FFFFFF"/>
+  </g>
+  <text x="256" y="344" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="800" font-size="36" fill="#FFFFFF">هايبر لمار</text>
+  <text x="256" y="396" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="19" letter-spacing="3" fill="#DCFCE7">HYPER LAMAR</text>
+</svg>

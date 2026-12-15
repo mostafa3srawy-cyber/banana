@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#EA580C" stroke="#E5E7EB" stroke-width="6"/>
+  <path d="M84 446 V218 C84 114 162 56 256 56 C350 56 428 114 428 218 V446 Z" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+  <g transform="translate(256 192) scale(0.96)">
+      <path d="M-72 -44 H72 L82 0 Q64 18 46 0 Q28 18 10 0 Q-8 18 -26 0 Q-44 18 -62 0 Q-76 14 -82 0 Z" fill="#15803D"/>
+      <rect x="-60" y="10" width="120" height="58" rx="8" fill="#FFFFFF"/>
+  </g>
+  <text x="256" y="346" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="800" font-size="36" fill="#FFFFFF">جراند ماركت</text>
+  <text x="256" y="396" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="19" letter-spacing="2" fill="#FFEDD5">GRAND</text>
+</svg>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#0B2545" stroke="#E5E7EB" stroke-width="6"/>
+  <g transform="translate(256 178) scale(1.12)">
+      <path d="M-74 0 C-44 -50 28 -52 62 0 C28 52 -44 50 -74 0 Z" fill="#38BDF8"/>
+      <polygon points="52,0 88,-34 88,34" fill="#FBBF24"/>
+      <circle cx="-34" cy="-8" r="8" fill="#FBBF24"/>
+      <path d="M-68 50 Q-34 34 0 50 Q34 66 68 50" fill="none" stroke="#FBBF24" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <text x="256" y="348" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="900" font-size="48" fill="#FFFFFF">أبو هاجر</text>
+  <rect x="176" y="376" width="160" height="6" rx="3" fill="#FBBF24"/>
+  <text x="256" y="422" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="2.5" fill="#BAE6FD">ABU HAGAR</text>
+</svg>

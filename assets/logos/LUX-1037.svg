@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#FFFDF7" stroke="#E5E7EB" stroke-width="6"/>
+  <g transform="translate(256 178) scale(1.12)">
+      <path d="M-46 14 C-70 10 -76 -24 -52 -38 C-48 -66 -12 -74 0 -54 C12 -74 48 -66 52 -38 C76 -24 70 10 46 14 Z" fill="#DC2626"/>
+      <rect x="-46" y="18" width="92" height="36" rx="10" fill="#16A34A"/>
+      <line x1="-22" y1="24" x2="-22" y2="48" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/>
+      <line x1="0" y1="24" x2="0" y2="48" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/>
+      <line x1="22" y1="24" x2="22" y2="48" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="256" y="348" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="900" font-size="48" fill="#1C1917">مون كافيه</text>
+  <rect x="176" y="376" width="160" height="6" rx="3" fill="#16A34A"/>
+  <text x="256" y="422" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="2.5" fill="#B91C1C">MOON</text>
+</svg>

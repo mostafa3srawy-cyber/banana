@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#0F766E" stroke="#E5E7EB" stroke-width="6"/>
+  <circle cx="256" cy="256" r="218" fill="none" stroke="#FBBF24" stroke-width="10"/>
+  <circle cx="256" cy="256" r="198" fill="none" stroke="#CCFBF1" stroke-width="3" stroke-dasharray="10 8"/>
+  <g transform="translate(256 174) scale(0.92)">
+      <path d="M-74 -48 H-46 L-24 28 H54 L70 -26 H-38" fill="none" stroke="#FBBF24" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="-14" cy="54" r="14" fill="#CCFBF1"/>
+      <circle cx="44" cy="54" r="14" fill="#CCFBF1"/>
+  </g>
+  <rect x="64" y="294" width="384" height="78" rx="16" fill="#FBBF24"/>
+  <text x="256" y="346" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="800" font-size="36" fill="#0F766E">حجاج ماركت</text>
+  <text x="256" y="416" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="2" fill="#99F6E4">HAGAG</text>
+</svg>

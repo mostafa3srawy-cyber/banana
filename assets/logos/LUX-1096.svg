@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#141210" stroke="#E5E7EB" stroke-width="6"/>
+  <rect x="38" y="38" width="436" height="436" rx="64" fill="none" stroke="#D4AF37" stroke-width="6"/>
+  <rect x="52" y="52" width="408" height="408" rx="54" fill="none" stroke="#F5E6C8" stroke-width="2.5"/>
+  <g transform="translate(256 180) scale(0.92)">
+      <circle cx="0" cy="-36" r="24" fill="#F5E6C8"/>
+      <path d="M0 -34 C-22 2 -22 40 0 64 C22 40 22 2 0 -34 Z" fill="#D4AF37"/>
+      <path d="M0 64 C-46 52 -70 16 -66 -22 C-34 -8 -12 24 0 64 Z" fill="#F5E6C8"/>
+      <path d="M0 64 C46 52 70 16 66 -22 C34 -8 12 24 0 64 Z" fill="#F5E6C8"/>
+  </g>
+  <text x="256" y="344" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="800" font-size="44" fill="#FBF7EF">إيزيس</text>
+  <text x="256" y="396" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="19" letter-spacing="3" fill="#D4AF37">ISIS</text>
+</svg>

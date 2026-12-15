@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="6"/>
+  <g transform="translate(256 178) scale(1.12)">
+      <circle cx="0" cy="0" r="62" fill="none" stroke="#F59E0B" stroke-width="9"/>
+      <g transform="rotate(-22)">
+        <ellipse cx="0" cy="0" rx="30" ry="44" fill="#6D28D9"/>
+        <path d="M0 -38 Q-12 -10 0 0 Q12 10 0 38" fill="none" stroke="#F59E0B" stroke-width="7" stroke-linecap="round"/>
+      </g>
+  </g>
+  <text x="256" y="348" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="900" font-size="48" fill="#1F2937">مستر مزاج</text>
+  <rect x="176" y="376" width="160" height="6" rx="3" fill="#F59E0B"/>
+  <text x="256" y="422" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="2.5" fill="#6D28D9">MR. MAZAJ</text>
+</svg>

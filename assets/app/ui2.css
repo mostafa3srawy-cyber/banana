@@ -1,0 +1,531 @@
+/* Banana — customer surfaces, second pass: the visual layer, not just the plumbing.
+ *
+ * The brand is untouched (yellow, cream, logo, Arabic RTL). What changes is weight: the home grid
+ * stops being nine identical pale boxes, a menu row stops being mostly white, prices become the
+ * heaviest thing on a card, and the type scale separates a section title from a caption.
+ *
+ * Additive and class-scoped; no renderer logic depends on it.
+ */
+:root {
+  --bn-radius: 0;
+  --bn-radius-sm: 12px;
+  --bn-radius-pill: 0;
+  --bn-shadow: 0 6px 18px rgba(74, 28, 0, 0.08);
+  --bn-shadow-sm: 0 2px 8px rgba(74, 28, 0, 0.06);
+  --bn-shadow-lift: 0 12px 28px rgba(74, 28, 0, 0.16);
+  --bn-line: #E5D4B3;
+  --bn-ink: #4A1C00;
+  --bn-muted: #6B4A20;
+  --bn-gold: #F5C518;
+  --bn-gold-soft: #FFF6CC;
+  --bn-tap: 46px;
+}
+
+/* ================= type scale: stop everything weighing the same ================= */
+#homeCatsSub,
+.bn-cats-sub {
+  font-size: 11.5px !important;
+  color: var(--bn-muted) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0;
+}
+h1, h2,
+.bn-cats-title,
+.bn-sec-head,
+#subPage h3,
+.sp-section-title {
+  font-size: 19px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.3px;
+  color: var(--bn-ink);
+}
+/* the small line above a block ("اضغط على القسم") stays a caption */
+#subPage .sp-hint,
+.sp-info-card .sub { font-size: 11.5px; color: var(--bn-muted); }
+
+/* ================= home: a featured row, then a real grid ================= */
+#homeCatsGrid {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  padding: 0 12px !important;
+}
+.home-cat {
+  grid-column: span 2;
+  min-height: 132px;
+  padding: 12px 6px 10px !important;
+  border-radius: var(--bn-radius)!important;
+  border: 0;
+  background: #fff !important;
+  box-shadow:none;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.home-cat:active { transform: scale(.975); box-shadow:none; }
+/* the two biggest categories lead the page, twice the width, twice the picture */
+.home-cat:nth-child(1),
+.home-cat:nth-child(2) {
+  grid-column: span 2;
+  min-height: 158px;
+  background: linear-gradient(180deg, #FFFCF3 0%, #FFFFFF 62%) !important;
+}
+.home-cat:nth-child(1) img,
+.home-cat:nth-child(2) img { width: 92px !important; height: 92px !important; }
+.home-cat img {
+  width: 66px !important;
+  height: 66px !important;
+  object-fit: contain;
+  filter:none;
+}
+.home-cat .cat-name { font-size: 13.5px !important; font-weight: 900 !important; color: var(--bn-ink); }
+.home-cat:nth-child(1) .cat-name,
+.home-cat:nth-child(2) .cat-name { font-size: 15.5px !important; }
+/* the count becomes a pill instead of a whisper */
+.home-cat .cat-count {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 10px;
+  border-radius: var(--bn-radius-pill);
+  background: var(--bn-gold-soft);
+  color: #4A1C00 !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+}
+.home-cat.is-off { opacity: .5; box-shadow:none; }
+
+/* ================= menu row: the photo carries it, the price shouts ================= */
+.menu-row {
+  padding: 10px !important;
+  gap: 10px !important;
+  border-radius: var(--bn-radius)!important;
+  border: 1px solid var(--bn-line) !important;
+  box-shadow:none;
+  align-items: stretch !important;
+}
+.menu-row-media {
+  width: 104px !important;
+  height: 104px !important;
+  border-radius: 0!important;
+  border: 1px solid #F1E4C9 !important;
+  background-color: #FFF8E6 !important;
+}
+.menu-row-media img { object-fit: contain !important; padding: 4px; }
+.menu-quick-add {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 0!important;
+  font-size: 17px !important;
+  box-shadow:none;
+}
+/* name: two lines maximum */
+.menu-row > div:first-child > div:first-child {
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  line-height: 1.35 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* description: a caption, not a paragraph */
+.menu-row > div:first-child > div:nth-child(2) {
+  font-size: 11px !important;
+  color: var(--bn-muted) !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* price: a solid badge, the heaviest thing in the row */
+.menu-row > div:first-child > div:last-child {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 4px 11px;
+  border-radius: var(--bn-radius-pill);
+  background: var(--bn-ink);
+  color: #FFF6CC !important;
+  font-size: 13.5px !important;
+  font-weight: 900 !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.2px;
+}
+
+/* ================= the hero: a third shorter, so the categories sit above the fold ================= */
+.hero {
+  max-height: 200px !important;
+  min-height: 0 !important;
+  border-radius: var(--bn-radius)!important;
+  overflow: hidden;
+}
+.hero-art, .hero-art svg, .hero-art img { max-height: 200px !important; }
+.hero-title { font-size: 19px !important; line-height: 1.25 !important; }
+.hero-copy { font-size: 11.5px !important; line-height: 1.45 !important; }
+.hero-cta { min-height: 44px !important; border-radius: var(--bn-radius-pill)!important; font-size: 13.5px !important; }
+
+/* ================= shop header: a real back button, a header that sits on the photo ================= */
+.sp-hero img { max-height: 168px !important; object-fit: cover !important; }
+.sp-hero-bar { top: 10px !important; padding: 0 10px !important; }
+.sp-icon-btn {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50%!important;
+  background: rgba(255, 255, 255, .94) !important;
+  border: 0;
+  box-shadow:none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sp-info-card {
+  margin: -26px 12px 0 !important;
+  padding: 14px !important;
+  border-radius: var(--bn-radius)!important;
+  box-shadow:none;
+  position: relative;
+  z-index: 2;
+}
+.store-hero-logo { border-radius: 0!important; box-shadow:none; background: #fff; }
+
+/* ================= bottom bar: one icon weight, labels always on ================= */
+.b-tab {
+  min-height: 58px;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  gap: 3px;
+  color: #9A8B72;
+}
+.b-tab svg, .b-tab img { width: 22px !important; height: 22px !important; }
+.b-tab.active, .b-tab[aria-current="page"] {
+  color: var(--bn-ink) !important;
+}
+.b-tab.active svg, .b-tab.active img { filter:none; }
+
+/* ================= one primary action, one destructive control, never adjacent ================= */
+.primary-cta,
+.sp-primary,
+.sheet-foot .primary-cta {
+  min-height: 54px;
+  border-radius: var(--bn-radius)!important;
+  font-size: 15.5px !important;
+  font-weight: 900 !important;
+  box-shadow:none;
+  letter-spacing: -0.2px;
+}
+button, [role="button"], .list-row { min-height: var(--bn-tap); }
+button.btn-sm, .chip { min-height: 40px; padding-block: 8px; }
+.btn-danger, [data-reject], [data-cancel], [data-cancel-order] { margin-inline-start: 10px; }
+
+/* ================= states: loading, empty, working ================= */
+@keyframes bn-shimmer { 0% { background-position: -220px 0; } 100% { background-position: 220px 0; } }
+.bn-skel, .skeleton, [class*="skeleton"] > div, .home-cat.is-skeleton {
+  background: linear-gradient(90deg, #E5D4B3 25%, #FCF7EE 37%, #E5D4B3 63%) !important;
+  background-size: 400px 100% !important;
+  animation: bn-shimmer 1.25s ease-in-out infinite !important;
+  border-radius: var(--bn-radius-sm)!important;
+  border-color: transparent !important;
+  color: transparent !important;
+}
+button[disabled] { opacity: .65; }
+.empty-state, .bn-empty {
+  text-align: center;
+  padding: 26px 18px 18px !important;
+  border-radius: var(--bn-radius)!important;
+  background: #FFFDF8;
+  border: 1px dashed var(--bn-line) !important;
+}
+
+/* ================= browse screen ================= */
+#bnBrowseList article { border-radius: var(--bn-radius)!important; box-shadow:none; }
+@media (max-width: 380px) { #bnBrowseList article { width: 100% !important; } }
+
+/* ================= the shop's section index: four square tiles per row ================= */
+.bn-sec-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 4px 12px 10px;
+}
+.bn-sec-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 8px 6px 10px;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--bn-radius)!important;
+  border: 0;
+  background: #fff !important;
+  box-shadow:none;
+  overflow: hidden;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.bn-sec-tile:active { transform: scale(.97); box-shadow:none; }
+.bn-sec-tile img {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  object-fit: contain;
+  background: #FFF8E6;
+  border-radius: 0;
+}
+.bn-sec-noimg {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 0;
+  background: #FFF8E6;
+}
+.bn-sec-name {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--bn-ink);
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  width: 100%;
+}
+.bn-sec-count {
+  position: absolute;
+  top: 6px;
+  inset-inline-start: 6px;
+  padding: 2px 7px;
+  border-radius: var(--bn-radius-pill);
+  background: var(--bn-gold-soft);
+  color: #4A1C00;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.6;
+}
+/* 360 px screens: keep four per row, shrink the text rather than collapse the tile */
+@media (max-width: 380px) {
+  .bn-sec-grid { gap: 8px; padding-inline: 10px; }
+  .bn-sec-tile { padding: 6px 4px 8px; }
+  .bn-sec-name { font-size: 10px; }
+  .bn-sec-count { font-size: 9.5px; padding: 1px 6px; }
+}
+
+/* An item the merchant has not confirmed: the price and the stock are the master catalogue's,
+   so it stays browsable but reads as unconfirmed on the card, the row and in the cart. */
+.unconfirmed-pill {
+  display: inline-block;
+  margin-inline-start: 6px;
+  background: #FFF8E6;
+  color: #4A1C00;
+  border: 0;
+  border-radius: 0;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 900;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* ===== FLAT 2D HOME PASS — append only; delete this block to revert the whole pass =====
+   His words: colours, frames and shapes, and nothing that reads as 3D. So: no elevation
+   anywhere on the home shell, one border weight, one radius scale, flat colour blocks, and the
+   gold kept for actions only. Scoped to #mainShell and the bottom bar, so the shop page and the
+   browse screen are untouched. */
+:root {
+  --flat-bg: #FFF8E6;
+  --flat-card: #FFFFFF;
+  --flat-line: #E5D4B3;
+  --flat-line-strong: #E5D4B3;
+  --flat-ink: #4A1C00;
+  --flat-muted: #6B4A20;
+  --flat-accent: #F5C518;
+  --flat-accent-soft: #FFF6CC;
+  --flat-radius: 16px;
+}
+#mainShell { background: var(--flat-bg) !important; }
+#mainShell *, #mainShell *::before, #mainShell *::after {
+  box-shadow:none;
+  text-shadow: none !important;
+}
+#mainShell .home-cat,
+#mainShell .prod-card,
+#mainShell .h-store-card,
+#mainShell .old-search-bar,
+#mainShell .offer-pill-card,
+#mainShell .home-banner,
+#mainShell .box-card,
+#mainShell .menu-row {
+  background: var(--flat-card) !important;
+  background-image: none !important;
+  border: 0;
+  border-radius: var(--flat-radius)!important;
+}
+/* the two yellow blocks: flat tint, same frame weight as everything else */
+#mainShell .home-banner,
+#mainShell .offer-pill-card {
+  background: var(--flat-accent-soft) !important;
+  border-color: var(--flat-line-strong) !important;
+}
+#mainShell .offer-pill-card.dark {
+  background: var(--flat-ink) !important;
+  border-color: var(--flat-ink) !important;
+  color: #fff !important;
+}
+/* a shop's logo sits in a flat disc, not a lifted photo */
+#mainShell .h-store-avatar { border: 0; }
+#mainShell .rating-tag,
+#mainShell .market-zone,
+#mainShell .f-chip {
+  background-image: none !important;
+  border: 0;
+}
+/* the gold means "this does something", so it is used only on actions */
+#mainShell .primary-cta {
+  background: var(--flat-accent) !important;
+  color: var(--flat-ink) !important;
+  border: 0;
+  border-radius: 0!important;
+}
+/* the bar is a line at the bottom of the page, not a ledge above it */
+.bottom-nav {
+  background: var(--flat-card) !important;
+  border-radius: 0!important;
+  border-left: none !important;
+  border-right: none !important;
+}
+.b-tab.active { color: var(--flat-ink) !important; border-top-color: var(--flat-accent) !important; }
+
+/* ===== FLAT 2D HOME PASS, layer 2: the frames and the colour blocking =====
+   One border weight, one radius scale, solid colour blocks instead of tints that read as light
+   falling on a surface, and the gold reserved for actions. Still scoped to the home shell,
+   still append-only. */
+#mainShell .home-cat,
+#mainShell .prod-card,
+#mainShell .h-store-card,
+#mainShell .box-card,
+#mainShell .menu-row,
+#mainShell .old-search-bar {
+  border: 0;
+  border-radius: 0!important;
+}
+#mainShell .home-cat {
+  background: #FFFFFF !important;
+  border: 0;
+  border-color: #E5D4B3 !important;
+  padding: 12px 6px 10px !important;
+}
+#mainShell .home-cat .cat-count {
+  background: #4A1C00 !important;
+  color: #FFF6CC !important;
+  border-radius: 0!important;
+  padding: 2px 9px !important;
+  font-weight: 900 !important;
+  font-size: 9.5px !important;
+}
+#mainShell .home-cat.is-off { background: #E5D4B3 !important; }
+/* the hero: a solid block of gold, ink type, and a flat ink button */
+#mainShell .hero,
+#mainShell .hero-card {
+  background: #FFF6CC !important;
+  background-image: none !important;
+  border: 0;
+  border-radius: 0!important;
+  color: #4A1C00 !important;
+}
+#mainShell .hero-cta,
+#mainShell .hero .primary-cta {
+  background: #4A1C00 !important;
+  color: #FFF6CC !important;
+  border: 0;
+}
+#mainShell .home-banner,
+#mainShell .offer-pill-card {
+  background: #FFF6CC !important;
+  border: 0;
+  border-radius: 0!important;
+}
+#mainShell .offer-pill-card.dark {
+  background: #4A1C00 !important;
+  border-color: #4A1C00 !important;
+  color: #FFF6CC !important;
+}
+#mainShell .h-store-cover { border: 0; }
+#mainShell .h-store-avatar { border: 0; background: #FFF8E6 !important; }
+#mainShell .rating-tag,
+#mainShell .f-chip {
+  background: #FFF8E6 !important;
+  border: 0;
+  color: #4A1C00 !important;
+}
+.bottom-nav { border-top: 1px solid #E5D4B3 !important; }
+.b-tab { border-top: none !important; }
+.b-tab.active { color: #4A1C00 !important; }
+.b-tab.active svg, .b-tab.active img { background: #FFF6CC; border-radius: 0; padding: 3px; }
+
+/* ===== FLAT 2D HOME PASS, layer 3: the three defects ===== */
+/* a shop without a cover: a flat block that carries its own name, not a repeated pattern */
+#mainShell .h-store-flatcover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  height: 96px;
+  padding: 10px 14px;
+  border: 0;
+}
+#mainShell .h-store-flatcover .flatcover-name {
+  font-size: 17px;
+  font-weight: 900;
+  color: #4A1C00;
+  line-height: 1.25;
+}
+#mainShell .h-store-flatcover .flatcover-type {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #6B4A20;
+}
+/* a bigger logo disc so the shop is recognisable without a cover photo */
+#mainShell .h-store-avatar { width: 64px; height: 64px; right: 14px; bottom: 12px; }
+#mainShell .h-store-avatar img { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
+/* the honest block that replaces a row of duplicates */
+#mainShell .shelf-honest {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 2px 12px 6px;
+  padding: 14px 16px;
+  background: #FFF8E6;
+  border: 1px solid #E5D4B3;
+  border-radius: 0;
+  min-width: 240px;
+}
+#mainShell .shelf-honest strong { font-size: 13.5px; font-weight: 900; color: #4A1C00; }
+#mainShell .shelf-honest span { font-size: 11.5px; font-weight: 700; color: #6B4A20; line-height: 1.6; }
+/* the count pills read quieter: cream with an ink border instead of ink blocks */
+#mainShell .home-cat .cat-count {
+  background: #FFF8E6 !important;
+  color: #4A1C00 !important;
+  border: 0;
+  padding: 1px 8px !important;
+}
+
+/* ===== 0.7.37: the two rules the builder's patch did not carry =====
+   The script's own notes describe a canary page surface and Banana-yellow section header bands
+   with ink text; neither was in the CSS after it ran (no #FFF6CC on the page background, no
+   #FFD21F band anywhere). These are those two rules, written to the same palette and with no
+   border, so the site matches the build. Delete this block if the builder ships its own. */
+:root { --bn-canary: #FFF6CC; --bn-banana: #FFD21F; }
+#mainShell,
+#subPage,
+#bnBrowse { background: var(--bn-canary) !important; }
+#mainShell .sec-head,
+#mainShell .sec-title,
+#subPage .bn-sec-head,
+#subPage .sp-section-title,
+#bnMenuBody .bn-sec-title {
+  background: var(--bn-banana) !important;
+  color: #4A1C00 !important;
+  border: 0 !important;
+  padding: 8px 12px !important;
+  margin: 10px 12px 8px !important;
+}

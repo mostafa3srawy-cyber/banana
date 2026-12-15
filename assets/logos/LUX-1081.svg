@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="c81"><rect x="4" y="4" width="504" height="504" rx="92"/></clipPath>
+  </defs>
+  <g clip-path="url(#c81)">
+    <rect x="4" y="4" width="504" height="504" fill="#FFFDF7"/>
+    <path d="M0 310 L512 278 V512 H0 Z" fill="#DC2626"/>
+  </g>
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="none" stroke="#E5E7EB" stroke-width="6"/>
+  <g transform="translate(256 158) scale(0.96)">
+      <path d="M-46 14 C-70 10 -76 -24 -52 -38 C-48 -66 -12 -74 0 -54 C12 -74 48 -66 52 -38 C76 -24 70 10 46 14 Z" fill="#DC2626"/>
+      <rect x="-46" y="18" width="92" height="36" rx="10" fill="#16A34A"/>
+      <line x1="-22" y1="24" x2="-22" y2="48" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/>
+      <line x1="0" y1="24" x2="0" y2="48" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/>
+      <line x1="22" y1="24" x2="22" y2="48" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="256" y="388" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="900" font-size="38" fill="#FFFDF7">كويك بيتزا</text>
+  <text x="256" y="442" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="2" fill="#FFFDF7" opacity="0.88">QUICK PIZZA</text>
+</svg>

@@ -1,0 +1,563 @@
+/* ==========================================================================
+   BANANA — reference skin
+   Brings the served build back to the visual language of the build he
+   approved (banana-smartdelivery): canvas #FFFAEA, gold #FFD339, Readex Pro,
+   white cards with a 1px #EFDFB4 frame, the reference radii, the gold
+   selected state, and the animated launch intro.
+
+   Loaded last, so it only overrides paint. No markup, layout, content or
+   data changes beyond the splash block that index.html swaps in.
+   ========================================================================== */
+
+/* ---------- 1. Type ---------- */
+@font-face{font-family:"Readex Pro";src:url("../brand/readex.ttf") format("truetype");font-weight:400;font-display:swap}
+
+/* ---------- 2. Tokens ---------- */
+:root{
+  --canvas:#FFFAEA;
+  --surface:#FFFFFF;
+  --ink:#5B240B;
+  --brown:#5B240B;
+  --brown-2:#6E3A16;
+  --brown-muted:#735234;
+  --yellow:#FFD339;
+  --yellow-soft:#FFF6D9;
+  --cream:#FFF2C8;
+  --white:#FFFFFF;
+  --border:#EFDFB4;
+  --border-soft:#EFDFB4;
+  --launch-yellow:#FFD400;
+  --orange:#F58B00;
+  --font:'Readex Pro','Cairo','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;
+  --bn-r-xs:8px;
+  --bn-r-sm:12px;
+  --bn-r-md:14px;
+  --bn-r-lg:18px;
+}
+
+/* ---------- 3. The page is the canvas, the cards are white ---------- */
+html,body{background:var(--canvas)!important;color:var(--brown)!important}
+body,button,input,textarea,select{font-family:var(--font)!important}
+.stage{background:var(--canvas)!important;padding:0!important}
+.phone{background:var(--canvas)!important;border:0!important}
+
+/* ---------- 4. Header ---------- */
+.top-bar{
+  background:var(--canvas)!important;
+  border-bottom:1px solid var(--border)!important;
+}
+.top-bar .ico-btn,
+.ico-btn{
+  background:var(--white)!important;
+  border:1px solid var(--border)!important;
+  border-radius:12px!important;
+}
+.top-bar input,
+.top-bar .old-search-bar,
+.old-search-bar{
+  background:var(--white)!important;
+  border:1px solid var(--border)!important;
+  border-radius:14px!important;
+}
+.search-cat{
+  background:var(--white)!important;
+  border:1px solid var(--border)!important;
+  border-radius:14px!important;
+}
+
+/* ---------- 5. Hero ---------- */
+#mainShell .hero{
+  background:var(--cream)!important;
+  border:1px solid var(--border)!important;
+  border-radius:18px!important;
+}
+#mainShell .hero-art{background:#F9EDCA!important}
+#mainShell .hero-cta{
+  border:1px solid #E9CB67!important;
+  border-radius:12px!important;
+  background:var(--yellow)!important;
+  color:var(--brown)!important;
+  box-shadow:inset 0 -2px #b66c1439!important;
+}
+#mainShell .hero-copy{color:var(--brown-muted)!important}
+
+/* ---------- 6. Section heads: plain row head, no gold band ---------- */
+#mainShell .sec-head,
+#mainShell .bn-sec-head{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:0!important;
+  margin-bottom:9px!important;
+}
+#mainShell .sec-head h2,
+#mainShell .sec-head h3,
+#mainShell .sec-title{
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  border:0!important;
+  padding:0!important;
+  color:var(--brown)!important;
+  font-size:20px!important;
+  font-weight:800!important;
+  letter-spacing:-.01em;
+}
+#mainShell .sec-head .sec-link,
+#mainShell .sec-link{
+  color:var(--brown-muted)!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  background:transparent!important;
+}
+#mainShell .sec-sub{
+  color:var(--brown-muted)!important;
+  font-size:11px!important;
+  font-weight:700!important;
+}
+
+/* ---------- 7. Category tiles ---------- */
+#mainShell .home-cat.home-cat{
+  background:#FFF7DE!important;
+  border:1px solid #EDDBA7!important;
+  border-radius:14px!important;
+  overflow:hidden!important;
+}
+#mainShell .home-cat.home-cat.is-off{opacity:.72!important}
+#mainShell .home-cat.home-cat .cat-name{color:var(--brown)!important}
+#mainShell .home-cat.home-cat .cat-off{
+  background:#FFF0D6!important;
+  color:#B4530B!important;
+  border-radius:999px!important;
+}
+
+/* ---------- 8. The two-card rail ---------- */
+#mainShell .home-banner{
+  background:linear-gradient(110deg,#FFE481,#FFF1B4)!important;
+  border:1px solid #E9CB67!important;
+  border-radius:15px!important;
+}
+#mainShell .home-banner:nth-child(2){background:#F2E8C8!important;border-color:#E8D6A4!important}
+#mainShell .home-banner:nth-child(3){background:#F3D9AB!important;border-color:#E9C58A!important}
+#mainShell .home-banner img{border-radius:11px!important}
+#mainShell .home-banner small{color:var(--brown-muted)!important}
+
+/* ---------- 9. Brand rail: round discs ---------- */
+#mainShell .home-brand.home-brand{
+  border:0!important;
+  background:transparent!important;
+  border-radius:0!important;
+}
+#mainShell .home-brand.home-brand img{
+  background:var(--white)!important;
+  border:1px solid #EFDCA2!important;
+  border-radius:50%!important;
+  padding:0!important;
+}
+#mainShell .home-brand.home-brand strong{color:var(--brown)!important}
+
+/* ---------- 10. Product cards ---------- */
+#mainShell .prod-card{
+  background:var(--white)!important;
+  border:1px solid #EFE0B5!important;
+  border-radius:15px!important;
+}
+#mainShell .prod-thumb img.prod-real-img{border-radius:11px!important;background:var(--white)!important}
+#mainShell .prod-cat-tag{
+  background:var(--white)!important;
+  border:1px solid var(--border)!important;
+  border-radius:999px!important;
+  color:var(--brown-2)!important;
+}
+#mainShell .prod-size{color:var(--brown-muted)!important}
+#mainShell .add-btn{
+  background:var(--yellow)!important;
+  border:1px solid #E9CB67!important;
+  border-radius:10px!important;
+  color:var(--brown)!important;
+}
+
+/* ---------- 11. Store cards ---------- */
+#mainShell .h-store-card.h-store-card{
+  background:var(--white)!important;
+  border:1px solid var(--border)!important;
+  border-radius:18px!important;
+  overflow:hidden!important;
+}
+#mainShell .h-store-avatar{
+  background:var(--white)!important;
+  border:1px solid var(--border)!important;
+}
+#mainShell .h-store-cover{background:var(--cream)!important}
+#mainShell .h-store-sub,
+#mainShell .flatcover-type{color:var(--brown-muted)!important}
+#mainShell .h-store-flatcover .flatcover-name{color:var(--brown)!important}
+
+/* ---------- 12. The pillar row: gold selected state ---------- */
+#mainShell .p-tab{
+  background:var(--white)!important;
+  border:1px solid var(--border)!important;
+  border-radius:999px!important;
+  color:var(--brown)!important;
+  font-weight:700!important;
+}
+#mainShell .p-tab.active{
+  background:var(--yellow)!important;
+  border-color:#E9CB67!important;
+  color:var(--brown)!important;
+  font-weight:800!important;
+}
+
+/* ---------- 13. Bottom bar ---------- */
+.bottom-nav{
+  background:var(--white)!important;
+  border-top:1px solid var(--border)!important;
+  border-radius:0!important;
+}
+.b-tab,.b-tab.active{
+  background:transparent!important;
+  border-top-color:transparent!important;
+  border-radius:12px!important;
+}
+.b-tab{color:var(--brown-muted)!important}
+.b-tab.active{color:var(--brown)!important;font-weight:800!important}
+.b-tab.active>svg{
+  background:var(--cream)!important;
+  border-radius:8px!important;
+  padding:3px!important;
+  box-sizing:content-box!important;
+}
+.b-tab-accent .tab-ico{background:var(--brown)!important}
+.b-tab-accent .tab-ico svg{stroke:var(--yellow)!important}
+.b-tab-accent.active .tab-ico{background:var(--yellow)!important}
+.b-tab-accent.active .tab-ico svg{stroke:var(--brown)!important}
+
+/* ---------- 14. Shared bits ---------- */
+.toast{
+  background:var(--brown)!important;
+  color:var(--yellow)!important;
+  border:1px solid var(--yellow)!important;
+  border-radius:12px!important;
+}
+.sheet,.bn-sheet,dialog{border-radius:18px!important}
+[class*="-chip"],[class*="-pill"],[class*="-badge"]{border-radius:999px!important}
+
+/* ---------- 15. The launch intro he sent ----------
+   Full-screen #FFD400: the cart drives in, the wheels spin, the speed lines
+   flick, then the wordmark lands and the lockup holds. 2.8s, same artwork and
+   same timing as the reference build. index.html holds the element and its
+   removal; this only paints and animates it. */
+.banana-splash{
+  background:var(--launch-yellow)!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  gap:0!important;
+  animation:none!important;
+  overflow:hidden!important;
+}
+.banana-splash img{
+  height:auto!important;
+}
+.banana-splash .intro-stage{
+  position:relative;
+  width:min(78vw,100vh,490px);
+  aspect-ratio:1200 / 423;
+  visibility:hidden;
+}
+.banana-splash .intro-motion,
+.banana-splash .intro-cart{position:absolute;inset:0}
+.banana-splash .intro-stage img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%!important;
+  height:auto!important;
+  pointer-events:none;
+  animation:none;
+}
+.banana-splash .intro-lockup{visibility:hidden}
+.banana-splash .intro-wordmark{opacity:0}
+.banana-splash .intro-wheel-left{transform-origin:20.17% 83.69%}
+.banana-splash .intro-wheel-right{transform-origin:36.42% 83.69%}
+body.app-ready .banana-splash .intro-stage{visibility:visible}
+body.app-ready .banana-splash .intro-cart{animation:launch-drive var(--intro-duration) both}
+body.app-ready .banana-splash .intro-speed{animation:launch-lines var(--intro-duration) both}
+body.app-ready .banana-splash .intro-wheel{animation:launch-spin var(--intro-duration) both}
+body.app-ready .banana-splash .intro-wordmark{animation:launch-wordmark var(--intro-duration) both}
+body.app-ready .banana-splash .intro-motion{animation:launch-hide-layers var(--intro-duration) step-end both}
+body.app-ready .banana-splash .intro-lockup{animation:launch-show-lockup var(--intro-duration) step-end both}
+.banana-splash{--intro-duration:2.8s;--intro-travel:clamp(115px,34vw,300px)}
+
+
+/* the reference intro carries its own skip control */
+.banana-splash .intro-skip{
+  position:absolute;
+  inset:auto auto max(21px,env(safe-area-inset-bottom)) 23px;
+  background:#FFF5CD!important;
+  border:1px solid #A66513!important;
+  border-radius:999px!important;
+  color:#5B240B!important;
+  font:inherit!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  padding:8px 16px!important;
+  height:auto!important;
+  width:auto!important;
+}
+
+@keyframes launch-drive{
+  0%{transform:translate3d(calc(-1 * var(--intro-travel)),5px,0);opacity:0}
+  12%{transform:translate3d(calc(-.83 * var(--intro-travel)),2px,0);opacity:1;animation-timing-function:cubic-bezier(.18,.61,.32,1)}
+  49%{transform:translate3d(5px,-3px,0)}
+  54%{transform:translate3d(-2px,1px,0)}
+  59%,100%{transform:translate3d(0,0,0);opacity:1}
+}
+@keyframes launch-lines{
+  0%,19%,37%{transform:translateX(0);opacity:1}
+  12%,31%,47%{transform:translateX(-9px);opacity:.63}
+  57%,100%{transform:translateX(0);opacity:1}
+}
+@keyframes launch-spin{
+  0%{transform:rotate(0turn)}
+  50%{transform:rotate(3.04turn)}
+  58%,100%{transform:rotate(3turn)}
+}
+@keyframes launch-wordmark{
+  0%,59%{opacity:0;transform:translate3d(-13px,3px,0) scale(.94)}
+  72%{opacity:1;transform:translate3d(2px,-1px,0) scale(1.016)}
+  77%,100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes launch-hide-layers{0%{visibility:visible}78%,100%{visibility:hidden}}
+@keyframes launch-show-lockup{0%{visibility:hidden}78%,100%{visibility:visible}}
+
+@media (prefers-reduced-motion: reduce){
+  .banana-splash .intro-stage{visibility:visible}
+  .banana-splash .intro-motion{visibility:hidden}
+  .banana-splash .intro-lockup{visibility:visible}
+  body.app-ready .banana-splash .intro-cart,
+  body.app-ready .banana-splash .intro-speed,
+  body.app-ready .banana-splash .intro-wheel,
+  body.app-ready .banana-splash .intro-wordmark,
+  body.app-ready .banana-splash .intro-motion,
+  body.app-ready .banana-splash .intro-lockup{animation:none!important}
+}
+
+/* ==========================================================================
+   16. Store pages, product sheets and the cart (#subPage)
+   The same frames, radii and tokens as the home, on the subtree that carries
+   its own flattening block. Paint only: no element, order or content changes.
+   ========================================================================== */
+#subPage .sp-hero,
+#subPage .sp-info-card,
+#subPage .box-card,
+#subPage .menu-card,
+#subPage .menu-row,
+#subPage .store-row,
+#subPage .bn-store-card,
+#subPage .bn-cat-hero,
+#subPage .bn-cat-tile,
+#subPage .bn-sec-tile,
+#subPage .menu-tabs{
+  border:1px solid var(--border)!important;
+  background:var(--white)!important;
+}
+#subPage .sp-hero,
+#subPage .bn-cat-hero{border-radius:18px!important;overflow:hidden!important}
+#subPage .sp-info-card,
+#subPage .box-card,
+#subPage .menu-card,
+#subPage .menu-row,
+#subPage .store-row,
+#subPage .bn-store-card{border-radius:15px!important}
+#subPage .bn-cat-tile,
+#subPage .bn-sec-tile,
+#subPage .menu-tabs{border-radius:14px!important}
+#subPage .old-search-bar,
+#subPage .input-field,
+#subPage input[type="search"],
+#subPage input[type="text"],
+#subPage textarea{
+  border:1px solid var(--border)!important;
+  background:var(--white)!important;
+  border-radius:14px!important;
+}
+#subPage .primary-cta{
+  border:1px solid #E9CB67!important;
+  background:var(--yellow)!important;
+  color:var(--brown)!important;
+  border-radius:12px!important;
+}
+#subPage .secondary-cta{
+  border:1px solid var(--border)!important;
+  background:var(--white)!important;
+  border-radius:12px!important;
+}
+#subPage .add-btn,
+#subPage .menu-quick-add,
+#subPage .sizeAdd,
+#subPage .reduce{
+  border:1px solid #E9CB67!important;
+  background:var(--yellow)!important;
+  color:var(--brown)!important;
+  border-radius:10px!important;
+}
+#subPage .qty-stepper{
+  border:1px solid var(--border)!important;
+  border-radius:10px!important;
+  background:var(--white)!important;
+}
+#subPage .menu-tab,
+#subPage .bn-sort-chip,
+#subPage .bn-facet-chip,
+#subPage .bn-type-chip,
+#subPage .bn-pill,
+#subPage .rating-tag,
+#subPage .unconfirmed-pill,
+#subPage .brand-pill{
+  border:1px solid var(--border)!important;
+  border-radius:999px!important;
+  background:var(--white)!important;
+}
+#subPage .menu-tab.active{
+  background:var(--yellow)!important;
+  border-color:#E9CB67!important;
+  color:var(--brown)!important;
+}
+#subPage .sp-icon-btn,
+#subPage .bn-cat-back{
+  border:1px solid var(--border)!important;
+  border-radius:12px!important;
+  background:var(--white)!important;
+}
+#subPage .menu-row-media,
+#subPage .menu-row-media img,
+#subPage .bn-store-logo{border-radius:12px!important}
+.sheet,
+.bn-sheet,
+#modalSheet{
+  border:1px solid var(--border)!important;
+  background:var(--white)!important;
+}
+
+/* row heads are plain everywhere, not only on the home */
+.sec-head,
+.bn-sec-head{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+.sec-head h2,
+.sec-head h3,
+.sec-title,
+.bn-sec-head h2,
+.bn-sec-head small{
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  border:0!important;
+  padding:0!important;
+  color:var(--brown)!important;
+}
+.sec-head .sec-sub,
+.sec-head .sec-link{color:var(--brown-muted)!important;background:transparent!important}
+
+.bn-sec-head,
+.bn-sec-title,
+#subPage .bn-sec-head,
+#subPage .bn-sec-title{
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  border:0!important;
+  padding:0!important;
+  color:var(--brown)!important;
+}
+.bn-sec-head small{color:var(--brown-muted)!important;background:transparent!important}
+
+/* ==========================================================================
+   pass 3 — the icons are circles, and they sit on a very soft shadow
+   The reference build lifts a surface with one brown shadow and nothing else:
+   0 5px 17px #5b240b09 on its search bar, 0 5px 16px #5b240b07 on its product
+   cards. Icon controls take that same value so they read as objects on the
+   cream, not as a drop shadow. Only icon-only controls: text buttons keep the
+   12px frame they already have.
+   The doubled classes are deliberate: the served build ships its own
+   !important frame rules further down the document, so these have to outrank
+   them rather than merely come after them.
+   ========================================================================== */
+.top-bar .ico-btn.ico-btn,
+.ico-btn.ico-btn,
+#mainShell .ico-btn.ico-btn,
+#mainShell .sp-icon-btn.sp-icon-btn,
+#mainShell .bn-cat-back.bn-cat-back,
+#mainShell .sheet-close.sheet-close,
+#mainShell .fav-mini.fav-mini,
+#mainShell .h-store-mono.h-store-mono,
+#mainShell .mic-orb.mic-orb,
+#mainShell .nav-ai-orb.nav-ai-orb,
+#mainShell .tab-ico.tab-ico,
+#subPage .sp-icon-btn,
+#subPage .bn-cat-back{
+  border-radius:999px!important;
+  box-shadow:0 5px 17px rgba(91,36,11,.06)!important;
+}
+
+/* The header buttons were 34 wide but held at a 46px touch height, so a round
+   corner alone left a vertical pill. Square them at the touch size instead:
+   a real circle, same height as before, so the header does not move. */
+#mainShell .top-bar .ico-btn.ico-btn{
+  width:44px!important;
+  height:44px!important;
+  min-height:44px!important;
+  padding:0!important;
+}
+
+/* Two of them were 28x46 and 34x46 — a round corner on a taller-than-wide box
+   is a vertical pill, not a circle. Square those at their existing width so
+   the round corner reads as a circle and the row it sits in does not move. */
+#mainShell .fav-mini.fav-mini,
+#subPage .bn-cat-back,
+#mainShell .bn-cat-back.bn-cat-back{
+  width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  padding:0!important;
+}
+
+/* pass 3 — the magnifier carries the search screen's active state
+   The footer has no search tab any more, so the header button takes the same
+   active treatment the tabs use: the cream fill and the brown frame, exactly
+   how the reference build marks its own header control as the current page
+   (.header-cart[aria-current="page"]{background:var(--cream)}).
+   It reads the state the app already sets on the search pane, so nothing in
+   the markup or the scripts has to change. */
+#mainShell:has(#pane-search.active) .top-bar .ico-btn[aria-label="بحث"],
+#mainShell:has(#pane-search.active) .top-bar .ico-btn[onclick*="switchTab('search')"],
+.top-bar .ico-btn[aria-label="بحث"].is-active{
+  background:var(--cream)!important;
+  border-color:var(--brown)!important;
+  color:var(--brown)!important;
+}
+
+/* ==========================================================================
+   pass 3 — one search, at the top
+   The footer gives up its search tab and the five that remain spread across
+   the full width instead of leaving a hole. The header keeps the one search
+   affordance, so nothing is lost, only moved out of the way.
+   ========================================================================== */
+.bottom-nav{grid-template-columns:repeat(5,1fr)!important}
+#nav-search,
+#mainShell #nav-search{display:none!important}
+
+/* pass 3 — the location pill is the header's own white
+   It was cream, one step off the header, and read as a filled control next to
+   the white icon buttons. White with the same hairline frame puts it in the
+   same family as the buttons around it. */
+.top-bar .loc-pill,
+.loc-pill.loc-pill{
+  background:var(--white)!important;
+  border:1px solid var(--border)!important;
+  border-radius:999px!important;
+}

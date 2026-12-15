@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="c102"><rect x="4" y="4" width="504" height="504" rx="92"/></clipPath>
+  </defs>
+  <g clip-path="url(#c102)">
+    <rect x="4" y="4" width="504" height="504" fill="#15803D"/>
+    <path d="M0 310 L512 278 V512 H0 Z" fill="#FACC15"/>
+  </g>
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="none" stroke="#E5E7EB" stroke-width="6"/>
+  <g transform="translate(256 158) scale(0.96)">
+      <path d="M-74 -48 H-46 L-24 28 H54 L70 -26 H-38" fill="none" stroke="#FACC15" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="-14" cy="54" r="14" fill="#FFFFFF"/>
+      <circle cx="44" cy="54" r="14" fill="#FFFFFF"/>
+  </g>
+  <text x="256" y="388" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="900" font-size="46" fill="#15803D">سفن داي</text>
+  <text x="256" y="442" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="2" fill="#15803D" opacity="0.88">SEVEN DAY</text>
+</svg>

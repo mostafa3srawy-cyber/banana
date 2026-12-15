@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#0F4C5C" stroke="#E5E7EB" stroke-width="6"/>
+  <g transform="translate(256 178) scale(1.12)">
+      <circle cx="0" cy="-64" r="11" fill="#F8F4E3"/>
+      <path d="M0 -52 L60 22 H-60 Z" fill="#E3B23C"/>
+      <path d="M-70 22 H70 L54 62 Q48 68 38 68 H-38 Q-48 68 -54 62 Z" fill="#F8F4E3"/>
+  </g>
+  <text x="256" y="348" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="900" font-size="48" fill="#FFFFFF">محمد</text>
+  <rect x="176" y="376" width="160" height="6" rx="3" fill="#F8F4E3"/>
+  <text x="256" y="422" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="2.5" fill="#F3E5AB">MOHAMED</text>
+</svg>

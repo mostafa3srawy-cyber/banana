@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#B91C1C" stroke="#E5E7EB" stroke-width="6"/>
+  <circle cx="256" cy="186" r="118" fill="#FDE047" opacity="0.16"/>
+  <circle cx="256" cy="186" r="106" fill="none" stroke="#FDE047" stroke-width="7"/>
+  <g transform="translate(256 186) scale(0.88)">
+      <path d="M0 -72 L70 58 Q0 82 -70 58 Z" fill="#FDE047"/>
+      <path d="M-70 58 Q0 82 70 58 L60 38 Q0 58 -60 38 Z" fill="#15803D"/>
+      <circle cx="0" cy="-8" r="13" fill="#15803D"/>
+      <circle cx="-24" cy="24" r="11" fill="#15803D"/>
+      <circle cx="26" cy="20" r="11" fill="#15803D"/>
+  </g>
+  <text x="256" y="372" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="900" font-size="46" fill="#FFFFFF">لا تيرازا</text>
+  <text x="256" y="422" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="2" fill="#FEF08A">LA TERRAZZA</text>
+</svg>

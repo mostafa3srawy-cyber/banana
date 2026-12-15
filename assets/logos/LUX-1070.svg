@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#1E3A8A" stroke="#E5E7EB" stroke-width="6"/>
+  <circle cx="256" cy="256" r="218" fill="none" stroke="#60A5FA" stroke-width="10"/>
+  <circle cx="256" cy="256" r="198" fill="none" stroke="#FB923C" stroke-width="3" stroke-dasharray="10 8"/>
+  <g transform="translate(256 174) scale(0.92)">
+      <circle cx="0" cy="-54" r="16" fill="none" stroke="#60A5FA" stroke-width="10"/>
+      <line x1="0" y1="-38" x2="0" y2="56" stroke="#60A5FA" stroke-width="11" stroke-linecap="round"/>
+      <line x1="-38" y1="-12" x2="38" y2="-12" stroke="#FB923C" stroke-width="10" stroke-linecap="round"/>
+      <path d="M-56 18 C-52 54 -24 64 0 64 C24 64 52 54 56 18" fill="none" stroke="#60A5FA" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <rect x="64" y="294" width="384" height="78" rx="16" fill="#60A5FA"/>
+  <text x="256" y="346" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="800" font-size="44" fill="#1E3A8A">أبو آية</text>
+  <text x="256" y="416" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="2" fill="#DBEAFE">ABU AYA</text>
+</svg>

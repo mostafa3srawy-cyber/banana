@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#172554" stroke="#E5E7EB" stroke-width="6"/>
+  <path d="M96 64 H416 V256 C416 364 344 426 256 462 C168 426 96 364 96 256 Z" fill="none" stroke="#F59E0B" stroke-width="12" stroke-linejoin="round"/>
+  <g transform="translate(256 174) scale(0.90)">
+      <circle cx="0" cy="-46" r="12" fill="#EFF6FF"/>
+      <path d="M-68 36 C-68 -20 -36 -38 0 -38 C36 -38 68 -20 68 36 Z" fill="#F59E0B"/>
+      <rect x="-78" y="42" width="156" height="18" rx="9" fill="#EFF6FF"/>
+  </g>
+  <line x1="138" y1="274" x2="374" y2="274" stroke="#EFF6FF" stroke-width="5" stroke-linecap="round"/>
+  <text x="256" y="338" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="800" font-size="36" fill="#FFFFFF">ملقطة هاوس</text>
+  <text x="256" y="384" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="18" letter-spacing="2" fill="#BFDBFE">MALKATA HOUSE</text>
+</svg>

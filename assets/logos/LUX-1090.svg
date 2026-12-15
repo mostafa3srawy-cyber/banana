@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#7C2D12" stroke="#E5E7EB" stroke-width="6"/>
+  <circle cx="256" cy="186" r="118" fill="#FBBF24" opacity="0.16"/>
+  <circle cx="256" cy="186" r="106" fill="none" stroke="#FBBF24" stroke-width="7"/>
+  <g transform="translate(256 186) scale(0.88)">
+      <path d="M-64 42 L-54 -26 L-18 8 L0 -46 L18 8 L54 -26 L64 42 Z" fill="#FBBF24"/>
+      <rect x="-64" y="48" width="128" height="16" rx="8" fill="#FFF7ED"/>
+      <circle cx="0" cy="-58" r="10" fill="#FFF7ED"/>
+  </g>
+  <text x="256" y="372" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="900" font-size="38" fill="#FFFFFF">ذا لانترن روم</text>
+  <text x="256" y="422" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="2" fill="#FED7AA">THE LANTERN ROOM</text>
+</svg>

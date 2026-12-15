@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#F0FDFA" stroke="#E5E7EB" stroke-width="6"/>
+  <path d="M84 446 V218 C84 114 162 56 256 56 C350 56 428 114 428 218 V446 Z" fill="none" stroke="#0F766E" stroke-width="10"/>
+  <g transform="translate(256 192) scale(0.96)">
+      <circle cx="0" cy="-54" r="16" fill="none" stroke="#0F766E" stroke-width="10"/>
+      <line x1="0" y1="-38" x2="0" y2="56" stroke="#0F766E" stroke-width="11" stroke-linecap="round"/>
+      <line x1="-38" y1="-12" x2="38" y2="-12" stroke="#0284C7" stroke-width="10" stroke-linecap="round"/>
+      <path d="M-56 18 C-52 54 -24 64 0 64 C24 64 52 54 56 18" fill="none" stroke="#0F766E" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <text x="256" y="346" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="800" font-size="30" fill="#0F2942">فسخاني المنشية</text>
+  <text x="256" y="396" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="19" letter-spacing="2" fill="#0F766E">FASKHANY EL MANSHEYA</text>
+</svg>

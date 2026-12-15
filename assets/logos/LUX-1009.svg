@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#172554" stroke="#E5E7EB" stroke-width="6"/>
+  <g transform="translate(256 178) scale(1.12)">
+      <circle cx="0" cy="-46" r="12" fill="#EFF6FF"/>
+      <path d="M-68 36 C-68 -20 -36 -38 0 -38 C36 -38 68 -20 68 36 Z" fill="#F59E0B"/>
+      <rect x="-78" y="42" width="156" height="18" rx="9" fill="#EFF6FF"/>
+  </g>
+  <text x="256" y="348" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="900" font-size="34" fill="#FFFFFF">ذا كينجز هيد بوب</text>
+  <rect x="176" y="376" width="160" height="6" rx="3" fill="#EFF6FF"/>
+  <text x="256" y="422" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="2.5" fill="#BFDBFE">THE KING’S HEAD</text>
+</svg>

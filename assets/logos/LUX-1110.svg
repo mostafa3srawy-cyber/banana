@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#7C2D12" stroke="#E5E7EB" stroke-width="6"/>
+  <rect x="38" y="38" width="436" height="436" rx="64" fill="none" stroke="#FBBF24" stroke-width="6"/>
+  <rect x="52" y="52" width="408" height="408" rx="54" fill="none" stroke="#FFF7ED" stroke-width="2.5"/>
+  <g transform="translate(256 180) scale(0.92)">
+      <line x1="6" y1="-64" x2="72" y2="-36" stroke="#FFF7ED" stroke-width="9" stroke-linecap="round"/>
+      <line x1="0" y1="-44" x2="72" y2="-16" stroke="#FFF7ED" stroke-width="9" stroke-linecap="round"/>
+      <path d="M-68 -10 H68 C64 42 36 66 0 66 C-36 66 -64 42 -68 -10 Z" fill="#FBBF24"/>
+  </g>
+  <text x="256" y="344" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="800" font-size="30" fill="#FFFFFF">تاست أوف إنديا</text>
+  <text x="256" y="396" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="19" letter-spacing="3" fill="#FED7AA">A TASTE OF INDIA</text>
+</svg>

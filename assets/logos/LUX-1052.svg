@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#14532D" stroke="#E5E7EB" stroke-width="6"/>
+  <path d="M84 446 V218 C84 114 162 56 256 56 C350 56 428 114 428 218 V446 Z" fill="none" stroke="#FBBF24" stroke-width="10"/>
+  <g transform="translate(256 192) scale(0.96)">
+      <g transform="rotate(-24)">
+        <ellipse cx="0" cy="0" rx="46" ry="64" fill="#FBBF24"/>
+        <path d="M0 -56 Q-18 -16 0 0 Q18 16 0 56" fill="none" stroke="#DCFCE7" stroke-width="10" stroke-linecap="round"/>
+      </g>
+  </g>
+  <text x="256" y="346" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="800" font-size="44" fill="#FFFFFF">ميكادو</text>
+  <text x="256" y="396" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="19" letter-spacing="2" fill="#BBF7D0">MIKADO</text>
+</svg>

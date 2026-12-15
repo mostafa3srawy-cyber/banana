@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#F0FDFA" stroke="#E5E7EB" stroke-width="6"/>
+  <g transform="translate(256 178) scale(1.12)">
+      <path d="M0 -68 V64 M-44 -38 V-4 C-44 18 -24 28 0 28 C24 28 44 18 44 -4 V-38" fill="none" stroke="#0F766E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="0,-78 -14,-54 14,-54" fill="#0284C7"/>
+      <polygon points="-44,-52 -56,-30 -32,-30" fill="#0284C7"/>
+      <polygon points="44,-52 32,-30 56,-30" fill="#0284C7"/>
+  </g>
+  <text x="256" y="348" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="900" font-size="48" fill="#0F2942">الحسين</text>
+  <rect x="176" y="376" width="160" height="6" rx="3" fill="#0284C7"/>
+  <text x="256" y="422" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="2.5" fill="#0F766E">EL HUSSEIN</text>
+</svg>

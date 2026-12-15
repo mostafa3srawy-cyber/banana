@@ -1,0 +1,12 @@
+{
+ "bundle": "9b82fa32",
+ "rev": 2612151752,
+ "min_shell": 759,
+ "file": "/app/hot/9b82fa32.html",
+ "size": 1003409,
+ "sha256": "94b55819887e0063bf9022e9e026471d2c466282105d594d67e226de9e252d89",
+ "inlined": {
+  "css": 4,
+  "js": 6
+ }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#14532D" stroke="#E5E7EB" stroke-width="6"/>
+  <rect x="38" y="38" width="436" height="436" rx="64" fill="none" stroke="#FBBF24" stroke-width="6"/>
+  <rect x="52" y="52" width="408" height="408" rx="54" fill="none" stroke="#DCFCE7" stroke-width="2.5"/>
+  <g transform="translate(256 180) scale(0.92)">
+      <circle cx="0" cy="0" r="62" fill="none" stroke="#DCFCE7" stroke-width="9"/>
+      <g transform="rotate(-22)">
+        <ellipse cx="0" cy="0" rx="30" ry="44" fill="#FBBF24"/>
+        <path d="M0 -38 Q-12 -10 0 0 Q12 10 0 38" fill="none" stroke="#DCFCE7" stroke-width="7" stroke-linecap="round"/>
+      </g>
+  </g>
+  <text x="256" y="344" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="800" font-size="36" fill="#FFFFFF">صن سِت كافيه</text>
+  <text x="256" y="396" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="19" letter-spacing="3" fill="#BBF7D0">SUNSET</text>
+</svg>

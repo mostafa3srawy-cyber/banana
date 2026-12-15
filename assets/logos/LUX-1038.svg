@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#0F4C5C" stroke="#E5E7EB" stroke-width="6"/>
+  <path d="M84 446 V218 C84 114 162 56 256 56 C350 56 428 114 428 218 V446 Z" fill="none" stroke="#E3B23C" stroke-width="10"/>
+  <g transform="translate(256 192) scale(0.96)">
+      <path d="M-64 42 L-54 -26 L-18 8 L0 -46 L18 8 L54 -26 L64 42 Z" fill="#E3B23C"/>
+      <rect x="-64" y="48" width="128" height="16" rx="8" fill="#F8F4E3"/>
+      <circle cx="0" cy="-58" r="10" fill="#F8F4E3"/>
+  </g>
+  <text x="256" y="346" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="800" font-size="30" fill="#FFFFFF">ليتل نايل بيتش</text>
+  <text x="256" y="396" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="19" letter-spacing="2" fill="#F3E5AB">LITTLE NILE BEACH</text>
+</svg>

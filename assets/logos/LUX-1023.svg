@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="#14532D" stroke="#E5E7EB" stroke-width="6"/>
+  <g transform="translate(256 178) scale(1.12)">
+      <path d="M-46 14 C-70 10 -76 -24 -52 -38 C-48 -66 -12 -74 0 -54 C12 -74 48 -66 52 -38 C76 -24 70 10 46 14 Z" fill="#EF4444"/>
+      <rect x="-46" y="18" width="92" height="36" rx="10" fill="#FEF3C7"/>
+      <line x1="-22" y1="24" x2="-22" y2="48" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+      <line x1="0" y1="24" x2="0" y2="48" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+      <line x1="22" y1="24" x2="22" y2="48" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="256" y="348" text-anchor="middle" direction="rtl" font-family="Cairo, 'Noto Sans Arabic', sans-serif" font-weight="900" font-size="40" fill="#FFFFFF">بيتزا روما</text>
+  <rect x="176" y="376" width="160" height="6" rx="3" fill="#FEF3C7"/>
+  <text x="256" y="422" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="2.5" fill="#BBF7D0">PIZZA ROMA.IT</text>
+</svg>
