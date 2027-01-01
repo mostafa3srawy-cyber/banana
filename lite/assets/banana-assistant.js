@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   if (window.__bnAssistant) return; window.__bnAssistant = 1;
-  var API = 'https://banana-luxor-v4-uu0s.onrender.com';
+  var API = '';
   var muted = false; try { muted = localStorage.getItem('bn_asst_muted') === '1'; } catch (e) {}
   var switches = null, lastResults = [], pendingAdd = null, listening = false, recog = null;
 
@@ -96,15 +96,37 @@
   };
 
   /* ---------- voice out / in (browser engines, free) ---------- */
+  /* اللهجة ثابتة: عامية مصرية دائمًا، صوتًا ونصًا — بقرار مصطفى.
+     نختار أفضل صوت مصري متاح في المتصفح، ولو مفيش مصري نأخذ أقرب عربي
+     مع تثبيت لغة النطق ar-EG عشان النطق يفضل مصريًا قدر الإمكان. */
+  function bestEgyptianVoice() {
+    var vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+    var ar = vs.filter(function (v) { return /^ar/i.test(v.lang || ''); });
+    if (!ar.length) return null;
+    function score(v) {
+      var lang = (v.lang || '').toLowerCase(), name = (v.name || '').toLowerCase(), n = 0;
+      if (lang === 'ar-eg') n += 100;
+      else if (/^ar[-_]eg/.test(lang)) n += 90;
+      if (/egypt|مصر|masri|hoda|salma/.test(name)) n += 40;
+      if (/natural|neural|online|premium|enhanced/.test(name)) n += 15;
+      if (v.localService) n += 5;
+      if (v.default) n += 3;
+      return n;
+    }
+    return ar.slice().sort(function (a, b) { return score(b) - score(a); })[0];
+  }
+  if (window.speechSynthesis && speechSynthesis.addEventListener) {
+    speechSynthesis.addEventListener('voiceschanged', function () { bestEgyptianVoice(); });
+    bestEgyptianVoice();
+  }
   function speak(text) {
     if (muted || !window.speechSynthesis) return;
     try {
       speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text.replace(/[🍌✨]/g, ''));
-      u.lang = 'ar-EG'; u.rate = 1.02;
-      var vs = speechSynthesis.getVoices() || [];
-      var ar = vs.filter(function (v) { return /^ar/i.test(v.lang); });
-      if (ar.length) u.voice = ar.filter(function (v) { return /EG/i.test(v.lang); })[0] || ar[0];
+      u.lang = 'ar-EG'; u.rate = 1.02; u.pitch = 1;
+      var v = bestEgyptianVoice();
+      if (v) u.voice = v;
       speechSynthesis.speak(u);
     } catch (e) {}
   }
@@ -113,7 +135,7 @@
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { say('المتصفح ده مش بيدعم السمع الصوتي، اكتبلي طلبك وأنا أنفذه على طول.'); return; }
     if (listening && recog) { try { recog.stop(); } catch (e) {} return; }
-    recog = new SR(); recog.lang = 'ar-EG'; recog.interimResults = false; recog.maxAlternatives = 1;
+    recog = new SR(); recog.lang = 'ar-EG'; /* سمع مصري ثابت */ recog.interimResults = false; recog.maxAlternatives = 1;
     recog.onstart = function () { listening = true; micBtn.classList.add('live'); input.placeholder = 'سامعك… اتكلم'; };
     recog.onend = function () { listening = false; micBtn.classList.remove('live'); input.placeholder = 'قولّي عايز إيه…'; };
     recog.onerror = function () { say('ما سمعتكش كويس، جرب تاني أو اكتب طلبك.'); };
