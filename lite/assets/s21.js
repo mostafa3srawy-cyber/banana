@@ -1,9 +1,9 @@
 
 (function(){
   if(window.__bnNy2027) return; window.__bnNy2027=1;
-  var BANNER='/assets/festive/ny2027-app-hero-banner.webp?v=ny29c';
-  var DECOR27='/assets/festive/ny2027-header-2027.webp?v=ny29c';
-  var PINE='/assets/festive/ny2027-header-pine-garland.webp?v=ny29c';
+  var BANNER='assets/festive/ny2027-app-hero-banner.webp?v=ny29c';
+  var DECOR27='assets/festive/ny2027-header-2027.webp?v=ny29c';
+  var PINE='assets/festive/ny2027-header-pine-garland.webp?v=ny29c';
   var path=location.pathname;
   var isNew=/^\/new(\/|$)/.test(path);
   var isCompany=/^\/company(\/|$)/.test(path);

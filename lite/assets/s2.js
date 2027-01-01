@@ -45,9 +45,12 @@ function bnPath(v){
   if (!v) return "";
   if (/^data:image\/(jpeg|png|webp);/i.test(v)) return v;
   if (/^https:\/\//i.test(v)) return v;
-  if (v.charAt(0) === "/" && v.charAt(1) !== "/") return v;
+  if (v.charAt(0) === "/" && v.charAt(1) !== "/") {
+    if (/^\/assets\/(logos|covers|festive)\//.test(v)) return v.slice(1);
+    return "https://banana-luxor-v4-uu0s.onrender.com" + v;
+  }
   if (v.indexOf("/") >= 0) return "/" + v.replace(/^\.\//, "");
-  return /\.(png|jpe?g|webp|svg)$/i.test(v) ? "/assets/catalog/" + v : "";
+  return /\.(png|jpe?g|webp|svg)$/i.test(v) ? "https://banana-luxor-v4-uu0s.onrender.com/assets/catalog/" + v : "";
 }
 function bnCategory(st){
   /* Specialty (category) wins over the 4-value pillar type, otherwise
@@ -81,16 +84,16 @@ function bnUploadedLogo(st){
 function bnStoreLogo(st){
   const up = bnUploadedLogo(st);
   if (up) return up;
-  if (Number(st.logo_card) === 1) return "/assets/logos/card/" + st.id + "-112.webp";
-  if (st.logo_svg === undefined || Number(st.logo_svg) === 1) return "/assets/logos/" + st.id + ".svg";
+  if (Number(st.logo_card) === 1) return (window.BN_LOGOS && window.BN_LOGOS[st.id]) || "assets/logos/card/" + st.id + "-112.webp";
+  if (st.logo_svg === undefined || Number(st.logo_svg) === 1) return "https://banana-luxor-v4-uu0s.onrender.com/assets/logos/" + st.id + ".svg";
   return "";
 }
 function bnStoreLogoFallback(st){
   /* Full chain: uploaded -> card webp -> svg -> designed mark. */
   if (bnUploadedLogo(st))
-    return Number(st.logo_card) === 1 ? "/assets/logos/card/" + st.id + "-112.webp"
-      : (Number(st.logo_svg) === 1 ? "/assets/logos/" + st.id + ".svg" : "");
-  return (Number(st.logo_card) === 1 && Number(st.logo_svg) === 1) ? "/assets/logos/" + st.id + ".svg" : "";
+    return Number(st.logo_card) === 1 ? (window.BN_LOGOS && window.BN_LOGOS[st.id]) || "assets/logos/card/" + st.id + "-112.webp"
+      : (Number(st.logo_svg) === 1 ? "https://banana-luxor-v4-uu0s.onrender.com/assets/logos/" + st.id + ".svg" : "");
+  return (Number(st.logo_card) === 1 && Number(st.logo_svg) === 1) ? "https://banana-luxor-v4-uu0s.onrender.com/assets/logos/" + st.id + ".svg" : "";
 }
 /* A rating only counts when real reviews stand behind it; a seeded/imported
    value with reviews 0 displays as a new store, never as customer proof. */
@@ -112,7 +115,7 @@ function bnNormStore(st){
     eta: eta,
     fee: Number(st.delivery_fee != null ? st.delivery_fee : (st.fee != null ? st.fee : 20)),
     min: st.min_order != null ? Number(st.min_order) : (st.min != null ? Number(st.min) : null),
-    cover: bnPath(st.cover_image || st.cover || (/^\/img\//.test(String(st.image || "")) ? st.image : "")) || "/assets/covers/store_cover_default_cream.jpg",
+    cover: bnPath(st.cover_image || st.cover || (/^\/img\//.test(String(st.image || "")) ? st.image : "")) || "assets/covers/store_cover_default_cream.jpg",
     coverStock: !(st.cover_image || st.cover || /^\/img\//.test(String(st.image || ""))),
     is_open: (st.openNow != null ? (st.openNow ? 1 : 0) : (st.is_open ? 1 : 0)),
     opensAt: st.opens_at || st.opensAt || "",
