@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   if (window.__bnAssistant) return; window.__bnAssistant = 1;
-  var API = '';
+  var API = 'https://banana-luxor-v4-uu0s.onrender.com';
   var muted = false; try { muted = localStorage.getItem('bn_asst_muted') === '1'; } catch (e) {}
   var switches = null, lastResults = [], pendingAdd = null, listening = false, recog = null;
 
@@ -60,7 +60,7 @@
     '<button id="bn-asst-x" aria-label="إغلاق">✕</button></div>' +
     '<div id="bn-asst-log"></div>' +
     '<div class="bn-chips">' +
-    ['عايز بيتزا', 'إيه العروض؟', 'قارن أسعار اللبن', 'طلب من مكانين؟', 'حالة طلبي'].map(function (c) {
+    ['جعان', 'أكل صحي خفيف', 'خططلي طلب كامل', 'إيه العروض؟', 'قارن أسعار اللبن', 'حالة طلبي'].map(function (c) {
       return '<button data-chip="' + c + '">' + c + '</button>';
     }).join('') + '</div>' +
     '<form id="bn-asst-form"><input id="bn-asst-in" placeholder="قولّي عايز إيه…" autocomplete="off">' +
@@ -278,9 +278,194 @@
       localBrain(t, raw, sw);
     });
   }
+
+  /* ---------- agent memory + context (on-device only) ---------- */
+  var mem = { likes: [], dislikes: [], budget: 0, diet: false, people: 0, lastQ: '', lastConcept: '' };
+  try { var _m = JSON.parse(localStorage.getItem('bn_asst_mem') || '{}'); for (var _k in mem) if (_m[_k] !== undefined) mem[_k] = _m[_k]; } catch (e) {}
+  function saveMem() { try { localStorage.setItem('bn_asst_mem', JSON.stringify(mem)); } catch (e) {} }
+  var ctx = { items: [], shown: 0, intent: '' };
+  function chips(list) {
+    var row = document.createElement('div'); row.className = 'bn-chips'; row.style.padding = '0';
+    row.innerHTML = list.map(function (c) { return '<button>' + esc(c) + '</button>'; }).join('');
+    row.querySelectorAll('button').forEach(function (b) { b.onclick = function () { row.remove(); ask(b.textContent); }; });
+    log.appendChild(row); log.scrollTop = log.scrollHeight;
+  }
+  function localStores() {
+    try { if (typeof STORES !== 'undefined' && STORES && STORES.length) return STORES; } catch (e) {}
+    try { if (window.S && S.stores) return S.stores; } catch (e) {}
+    return [];
+  }
+  var CONCEPTS = {
+    diet: ['سلطة', 'فراخ مشوية', 'زبادي', 'عصير طبيعي', 'تونة', 'فاكهة'],
+    sweet: ['كنافة', 'آيس كريم', 'تشيز كيك', 'عصير مانجا'],
+    breakfast: ['فول', 'طعمية', 'جبنة', 'بيض', 'عيش بلدي'],
+    late: ['شاورما', 'برجر', 'كشري', 'بيتزا'],
+    family: ['فراخ مشوية', 'رز', 'سلطة', 'عصير'],
+    protein: ['فراخ مشوية', 'تونة', 'بيض', 'زبادي يوناني', 'لحمة مشوية'],
+    drink: ['عصير طبيعي', 'سموذي', 'قهوة', 'شاي']
+  };
+  var UNHEALTHY = /(مقلي|بطاطس|برجر|بيتزا|كنافه|حلويات|شوكولاته|بيبسي|كولا|سجق|كبده مقليه|محمر|بالسمن|كريمه)/;
+  function healthyRank(items) {
+    return items.filter(function (i) { return !UNHEALTHY.test(norm(i.name)); })
+      .sort(function (a, b) { return Number(a.price) - Number(b.price); });
+  }
+  function searchMany(queries) {
+    return Promise.all(queries.map(function (q) {
+      return searchItems(q).catch(function () { return null; });
+    })).then(function (lists) {
+      if (lists.every(function (l) { return l === null; })) return null;
+      var seen = {}, out = [];
+      lists.forEach(function (l) { (l || []).forEach(function (i) { if (!seen[i.id]) { seen[i.id] = 1; out.push(i); } }); });
+      return out;
+    });
+  }
+  function storeCard(st, why) {
+    var d = document.createElement('div'); d.className = 'bn-item';
+    d.innerHTML = '<div class="inf"><b>' + esc(st.name) + '</b><small>' + esc(st.type || st.category || '') +
+      (st.area ? ' — ' + esc(st.area) : '') + (why ? ' — ' + esc(why) : '') + '</small><br>' +
+      '<span class="pr">' + (st.is_open || st.openNow ? 'مفتوح دلوقتي' : 'افتح صفحته للمواعيد') + '</span></div>';
+    log.appendChild(d); log.scrollTop = log.scrollHeight;
+  }
+  function localFallback(q, concept) {
+    var stores = localStores();
+    var words = norm(q).split(' ').filter(function (w) { return w.length > 2; });
+    var hits = stores.filter(function (s) {
+      var hay = norm((s.name || '') + ' ' + (s.type || '') + ' ' + (s.category || ''));
+      return words.some(function (w) { return hay.indexOf(w) >= 0; });
+    });
+    if (concept === 'diet' || concept === 'protein') {
+      var good = stores.filter(function (s) { return /(عصائر|خضار|فاكهه|مشويات|اسماك|صيدليه)/.test(norm((s.type || '') + (s.name || ''))); });
+      say('النت مش واصل للسيرفر من هاتفك دلوقتي، بس أنا شغال من بيانات التطبيق نفسه. للدايت والسعرات القليلة ركّز على: سلطة، فراخ أو سمك مشوي، زبادي، فاكهة وعصير طبيعي من غير سكر، وابعد عن المقلي والحلويات والمشروبات الغازية. دي أنسب أماكن قريبة من الفكرة:');
+      (good.length ? good : stores).slice(0, 4).forEach(function (s) { storeCard(s, 'اختيار أخف'); });
+      chips(['عايز سلطة', 'فراخ مشوية', 'عصير طبيعي من غير سكر']);
+      return;
+    }
+    if (hits.length) {
+      say('السيرفر مش واصل لهاتفك دلوقتي، بس دورت في متاجر التطبيق المدمجة ولقيت دول ليهم علاقة بـ«' + q + '»:');
+      hits.slice(0, 4).forEach(function (s) { storeCard(s); });
+      chips(['إيه العروض؟', 'طلب من مكانين؟']);
+      return;
+    }
+    say('السيرفر مش واصل لهاتفك دلوقتي، فمش قادر أجيب أسعار حية، بس المتاجر كلها موجودة في التطبيق. قولّي نوع الأكلة أو اسم متجر وأرشحلك من البيانات المدمجة.');
+    chips(['أكل صحي خفيف', 'عايز بيتزا', 'إيه العروض؟']);
+  }
+  function recommend(concept, intro, qty) {
+    ctx.intent = concept; mem.lastConcept = concept; saveMem();
+    bubble('بجهزلك اختيارات…', 'bot');
+    searchMany(CONCEPTS[concept] || []).then(function (items) {
+      if (items === null) { localFallback('', concept); return; }
+      var pool = (concept === 'diet' || concept === 'protein') ? healthyRank(items) : items.slice().sort(function (a, b) { return Number(a.price) - Number(b.price); });
+      if (mem.budget) pool = pool.filter(function (i) { return Number(i.price) <= mem.budget; });
+      pool = pool.filter(function (i) { return mem.dislikes.indexOf(norm(i.name)) < 0; });
+      if (!pool.length) { say('ما لقيتش اختيار مناسب للشروط دي دلوقتي. جرّب توسّع الميزانية أو قولّي نوع تاني.'); return; }
+      ctx.items = pool; ctx.shown = 4; lastResults = pool;
+      say(intro);
+      pool.slice(0, 4).forEach(function (it) { itemCard(it, qty || 1, concept === 'diet' ? 'سعرات قليلة' : ''); });
+      chips(['بديل أرخص', 'بديل أصح', 'وريني غيرهم', 'خططلي طلب كامل']);
+    });
+  }
+  function planOrder(people, budget) {
+    var main = CONCEPTS.family[0], side = people > 2 ? 'رز' : 'سلطة', drink = 'عصير طبيعي';
+    bubble('بخططلك طلب كامل من مكانين…', 'bot');
+    searchMany([main, side, drink]).then(function (items) {
+      if (items === null) { localFallback('', 'family'); return; }
+      var pick = function (word) {
+        var c = items.filter(function (i) { return norm(i.name).indexOf(norm(word)) >= 0; })
+          .sort(function (a, b) { return Number(a.price) - Number(b.price); });
+        return c[0];
+      };
+      var parts = [pick('فراخ'), pick(side), pick('عصير')].filter(Boolean);
+      if (!parts.length) { say('مش قادر أبني خطة كاملة دلوقتي، قولّي صنف رئيسي وأبدأ منه.'); return; }
+      var qty = Math.max(1, people || 1);
+      var total = parts.reduce(function (s, i) { return s + Number(i.price) * (i === parts[2] ? qty : 1); }, 0);
+      ctx.items = parts; lastResults = parts;
+      say('خطة طلب لـ' + qty + (qty > 1 ? ' أشخاص' : ' شخص') + ' من مكانين على الأكثر، التقدير ' + total + ' جنيه قبل التوصيل' +
+        (budget ? (total <= budget ? '، وداخل ميزانيتك ' + budget + ' جنيه.' : '، وده فوق ميزانيتك ' + budget + '، قول «بديل أرخص» وأظبطها.') : '.') +
+        ' راجع الأصناف وضيف اللي يعجبك:');
+      parts.forEach(function (it, ix) { itemCard(it, ix === 2 ? qty : 1, ''); });
+      chips(['بديل أرخص', 'بديل أصح', 'إيه العروض؟']);
+    });
+  }
+
   function localBrain(t, raw, sw) {
     var eff = (sw && sw.effective) || {};
-    if (/^(سلام|اهلا|هاي|صباح|مساء|ازيك|عامل ايه)/.test(t)) {
+
+    /* --- agent understanding: memory, mood, budget, diet, correction --- */
+    var budgetM = t.match(/(?:معايا|ميزانيه|ميزانيتي|في حدود|لحد|اقصي حاجه)\s*(\d+)/) || t.match(/(\d+)\s*(?:جنيه|ج)\b/);
+    if (budgetM && /(معايا|ميزاني|حدود|لحد|اقصي|عايز|اكل|طلب)/.test(t)) {
+      mem.budget = +budgetM[1]; saveMem();
+      if (!/(بيتزا|كشري|شاورما|برجر|سلطه|فراخ|اكل|غدا|عشا|فطار)/.test(t)) {
+        say('تمام، ميزانيتك ' + mem.budget + ' جنيه وحفظتها. عايز تاكل إيه وأنا أجيبلك اختيارات جواها؟');
+        chips(['أكل صحي خفيف', 'خططلي طلب كامل', 'عايز بيتزا']); return;
+      }
+    }
+    var peopleM = t.match(/(?:احنا|لعدد|عددنا|ل)\s*(\d+)\s*(?:اشخاص|افراد|نفر|واحد)?/) ;
+    if (/(عزومه|عيله|العيله|اسره|ضيوف)/.test(t)) { planOrder(mem.people || 4, mem.budget); return; }
+    if (peopleM && /(اشخاص|افراد|نفر|احنا|عددنا)/.test(t)) { mem.people = +peopleM[1]; saveMem(); }
+    if (/(مش قصدي|غلط|مش ده|مش دي|فهمتني غلط|لا مش كده)/.test(t)) {
+      say('حقك عليّا، فهمتك غلط. صححلي بكلمة واحدة: عايز أكل تقيل ولا خفيف؟ ولا صنف معين في دماغك؟');
+      chips(['أكل صحي خفيف', 'أكل تقيل يشبع', 'حاجة حلوة']); return;
+    }
+    if (/(مش بحب|مبحبش|مش عايز|بلاش)\s+(.+)/.test(t) && ctx.items.length) {
+      var dis = t.match(/(?:مش بحب|مبحبش|مش عايز|بلاش)\s+(.+)/)[1].trim();
+      mem.dislikes.push(norm(dis)); saveMem();
+      say('اتحفظت، مش هرشحلك ' + dis + ' تاني. أجيبلك بديل؟');
+      chips(['بديل أرخص', 'بديل أصح', 'وريني غيرهم']); return;
+    }
+    if (/(بحب|بعشق|المفضل)\s+(.+)/.test(t) && !/(عايز|اطلب)/.test(t)) {
+      var like = t.match(/(?:بحب|بعشق|المفضل)\s+(.+)/)[1].trim();
+      if (mem.likes.indexOf(like) < 0) mem.likes.push(like); saveMem();
+      say('حفظتها عندي: بتحب ' + like + '. أطلبهولك دلوقتي ولا أرشحلك حاجة شبهه؟');
+      chips(['عايز ' + like, 'بديل أصح']); return;
+    }
+    if (/(بديل ارخص|ارخص من كده|غالي|سعره عالي|قلل)/.test(t) && ctx.items.length) {
+      var cheaper = ctx.items.slice().sort(function (a, b) { return Number(a.price) - Number(b.price); });
+      say('أرخص اختيارات من اللي شفناه:'); cheaper.slice(0, 3).forEach(function (it) { itemCard(it, 1, ''); });
+      chips(['بديل أصح', 'خططلي طلب كامل']); return;
+    }
+    if (/(بديل اصح|اصح من كده|اخف من كده|صحي اكتر)/.test(t)) {
+      mem.diet = true; saveMem();
+      recommend('diet', 'دي اختيارات أخف وأصح، من غير مقلي وحلويات، ومرتبة بالأرخص:'); return;
+    }
+    if (/(غيرهم|وريني تاني|اختيارات تانيه|حاجه تانيه)/.test(t) && ctx.items.length) {
+      var more = ctx.items.slice(ctx.shown, ctx.shown + 4);
+      if (!more.length) { say('دي كل الاختيارات المناسبة اللي لقيتها. أغيّر النوع؟'); chips(['حاجة حلوة', 'أكل صحي خفيف']); return; }
+      ctx.shown += more.length;
+      say('ودول كمان:'); more.forEach(function (it) { itemCard(it, 1, ''); }); return;
+    }
+    if (/(سعرات|دايت|رجيم|تخسيس|اخس|صحي|خفيف|كيتو|سكر قليل|من غير سكر|لو كارب|low carb)/.test(t)) {
+      mem.diet = true; saveMem();
+      recommend('diet', 'تمام، سعرات قليلة وخفيف. رشحتلك سلطة ومشويات وزبادي وعصير طبيعي، وشلت المقلي والحلويات من الترشيحات. دي أنسب اختيارات بأسعارها الحقيقية:');
+      return;
+    }
+    if (/(بروتين|عضلات|جيم|تمرين)/.test(t)) {
+      recommend('protein', 'للبروتين ركّز على المشويات والتونة والبيض والزبادي. دي اختيارات من المتاجر:'); return;
+    }
+    if (/(خطط|طلب كامل|وجبه كامله|اكلنا كله|غدا كامل|عشا كامل)/.test(t)) {
+      planOrder(mem.people || (peopleM ? +peopleM[1] : 1), mem.budget); return;
+    }
+    if (/(جعان|جعانه|هموت من الجوع)/.test(t)) {
+      var hr = new Date().getHours();
+      recommend(hr >= 22 || hr < 5 ? 'late' : (hr < 11 ? 'breakfast' : 'family'),
+        'سلامتك من الجوع! ' + (hr >= 22 || hr < 5 ? 'ده وقت سهرة، دي اختيارات تشبع:' : hr < 11 ? 'ده وقت فطار، دي اختيارات تفتح النفس:' : 'دي اختيارات تشبعك:'));
+      return;
+    }
+    if (/(زهقان|مزاجي|مبسوط|تعبان|مضغوط|نفسي في حاجه حلوه|حاجه حلوه|تحليه|حلو)/.test(t)) {
+      recommend('sweet', 'يبقى حاجة حلوة تعدّل المزاج. دي اختيارات من المتاجر بأسعارها:'); return;
+    }
+    if (/(فطار|افطر)/.test(t)) { recommend('breakfast', 'فطار مصري أصيل، دي اختياراتك:'); return; }
+    if (/(انت مين|اسمك ايه|بتحب ايه)/.test(t)) {
+      say('أنا مساعد بنانا، صاحبك في الطلب. بحفظ تفضيلاتك على جهازك، وأدور وأقارن وأخططلك طلب كامل من مكانين. قولّي مزاجك أو ميزانيتك وأنا أظبطها.'); return;
+    }
+    if (/(ازيك|عامل ايه|اخبارك|يا صاحبي|يا صديقي)/.test(t) && t.length < 40) {
+      say('أنا تمام طول ما إنت تمام يا صاحبي! جعان ولا بتدور على حاجة معينة؟' +
+        (mem.likes.length ? ' فاكر إنك بتحب ' + mem.likes[mem.likes.length - 1] + '.' : ''));
+      chips(['جعان', 'أكل صحي خفيف', 'إيه العروض؟']); return;
+    }
+    if (/(باي|سلام عليكم|مع السلامه|اشوفك)/.test(t) && t.length < 30) {
+      say('مع السلامة يا صاحبي، أنا هنا وقت ما تجوع.'); return;
+    }
+    if (/^(سلام|اهلا|هاي|صباح|مساء)/.test(t)) {
       say('أهلًا أهلًا! أنا مساعد بنانا. قولّي عايز تاكل إيه أو تدور على إيه، وأنا أجيبهولك بأحسن سعر.'); return;
     }
     if (/(شكرا|تسلم|حبيبي)/.test(t)) { say('العفو، ده واجبي. عايز حاجة تانية؟'); return; }
@@ -291,7 +476,7 @@
         say('العروض الشغالة دلوقتي: ' + p.map(function (x) {
           return x.code + (x.type === 'FREE_DELIVERY' ? ' توصيل مجاني' : ' خصم ' + x.value + ' جنيه');
         }).join('، ') + '. حط الكود وانت بتأكد الطلب.');
-      }).catch(function () { say('مش قادر أجيب العروض دلوقتي، جرب كمان شوية.'); });
+      }).catch(function () { say('السيرفر مش واصل لهاتفك دلوقتي فمش قادر أتأكد من أكواد العروض الحية. جرّب من شبكة تانية أو كمان شوية، ومتاجر التطبيق شغالة من البيانات المدمجة.'); });
       return;
     }
     if (/(حاله طلبي|طلبي فين|وصل فين|تتبع|طلباتي|الاوردر)/.test(t)) { orderStatus(); return; }
@@ -328,8 +513,9 @@
     var q = cleanQuery(t);
     if (!q || q.length < 2) { say('قولّي اسم الصنف أو المتجر اللي بتدور عليه، زي «عايز كشري» أو «قارن أسعار اللبن».'); return; }
     bubble('بدورلك على «' + q + '»…', 'bot');
-    searchItems(q).then(function (items) { showResults(items, qty, note, compare); })
-      .catch(function () { say('حصلت مشكلة في البحث، جرب تاني.'); });
+    mem.lastQ = q; saveMem();
+    searchItems(q).then(function (items) { ctx.items = items; ctx.shown = 4; showResults(items, qty, note, compare); })
+      .catch(function () { localFallback(q, mem.diet ? 'diet' : ''); });
   }
   /* expose for tests */
   window.__bnAssistantAsk = ask;
