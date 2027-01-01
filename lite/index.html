@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script>/* BANANA splash watchdog v187: independent, no API/SW/load dependency */
+(function(){var t0=Date.now();
+function content(){var a=document.querySelector(".screen.active");return !!(a&&a.id!=="scr-splash"&&a.children.length)}
+function force(){
+ try{var sp=document.getElementById("scr-splash");
+  if(sp&&sp.classList.contains("active")){
+   if(typeof window.go==="function"){try{window.go(window.__bnBootDest||"home")}catch(e){}}
+   if(sp.classList.contains("active")){sp.classList.remove("active");sp.style.display="none";
+    var h=document.getElementById("scr-home");if(h&&!content()){h.classList.add("active");h.style.display="block"}}
+  }
+  var old=document.getElementById("splash");
+  if(old&&!old.classList.contains("gone")){old.classList.add("gone");old.style.display="none"}
+ }catch(e){}
+}
+[2600,4000,6000].forEach(function(ms){setTimeout(force,ms)});
+window.__bnSplashForce=force;
+})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="منصة بنانا للتوصيل السريع في الأقصر — مطاعم وسوبر ماركت وصيدليات">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=master28">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png?v=master28">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BANANA">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>بنانا — BANANA</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="بنانا — BANANA">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="بنانا — BANANA">
+<meta property="og:description" content="منصة بنانا للتوصيل — مطاعم وماركت وصيدليات وكافيهات ومخبوزات في الأقصر، اطلب ويوصلك لحد باب البيت.">
+<meta property="og:url" content="https://banana-luxor-v4-uu0s.onrender.com/new/">
+<meta property="og:image" content="https://banana-luxor-v4-uu0s.onrender.com/company/assets/og.png?v=master28">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="بنانا — BANANA">
+<meta name="twitter:description" content="منصة بنانا للتوصيل — مطاعم وماركت وصيدليات وكافيهات ومخبوزات في الأقصر، اطلب ويوصلك لحد باب البيت.">
+<meta name="twitter:image" content="https://banana-luxor-v4-uu0s.onrender.com/company/assets/og.png?v=master28">
+<meta name="theme-color" content="#FFC400">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/c1.css">
+<link rel="stylesheet" href="assets/c2.css">
+<link rel="stylesheet" href="assets/c3.css">
+
+<link rel="stylesheet" href="assets/c4.css">
+
+<style>
+.login-hero{padding-top:44px}
+.login-hero img.logo{display:block;margin:0 auto;width:min(200px,68%);height:auto}
+.login-hero img.cust{display:block;margin:8px auto 0;width:118px;height:118px}
+#scr-login{justify-content:flex-start}
+@media(max-height:780px){
+  .login-hero{padding-top:34px}
+  .login-hero img.logo{width:min(172px,60%)}
+  .login-hero img.cust{width:92px;height:92px;margin-top:4px}
+  .login-hero h1{font-size:23px;margin-top:6px}
+  .login-hero p{font-size:13.5px}
+  .login-body{padding-top:14px}
+}
+</style>
+
+<style>
+/* v2 fixes from live probe */
+.cart-line{display:grid;grid-template-columns:54px 1fr auto;column-gap:11px;row-gap:8px;align-items:center}
+.cart-line .item-thumb{grid-row:1/3}
+.cart-line .info{grid-column:2;min-width:0}
+.cart-line .line-total{grid-column:3;grid-row:1;min-width:0}
+.cart-line [data-stepper]{grid-column:2/4;grid-row:2;justify-self:start}
+.cart-line h4{white-space:normal}
+.promo-banner{height:164px;min-height:164px}
+.promo-banner h3{max-width:64%}
+.promo-banner p{max-width:60%}
+.promo-banner img.promo-cart{width:122px;bottom:8px;inset-inline-end:0}
+.promo-banner img:not(.promo-cart){width:112px}
+.coupon img.promo-cart{width:104px}
+.schedule-card h4{font-size:14px}
+@media(max-width:380px){.promo-banner img.promo-cart{width:104px}.cart-line{grid-template-columns:48px 1fr auto}}
+</style>
+
+<style>
+.promo-banner{height:178px;min-height:178px}
+.promo-banner h3{font-size:20px;line-height:1.35}
+.promo-banner p{font-size:12.5px}
+.promo-code{margin-top:9px}
+.coupon p{max-width:66%}
+.coupon img{width:94px;top:16px;bottom:auto;inset-inline-end:10px}
+.coupon img.promo-cart{width:104px;top:22px}
+@media(max-width:380px){.coupon img{width:80px}.coupon p{max-width:62%}}
+</style>
+<style>
+/* ===== new characters: merchant / cafe host / customers ===== */
+.owner-card{margin:16px 20px 0;background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:14px 16px;display:flex;align-items:center;gap:14px;overflow:hidden}
+.owner-card img{width:92px;height:92px;object-fit:cover;border-radius:22px;flex:none;animation:bob 3.2s ease-in-out infinite}
+.owner-card h3{font-size:16.5px;font-weight:900;color:var(--head)}
+.owner-card p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.75}
+.owner-card .latin{color:var(--orange);display:block;margin-bottom:4px}
+.av{overflow:hidden}
+.av img,.rev-card .avatar img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(2.7)}
+.rev-card .avatar{overflow:hidden}
+.member .av .dot{bottom:2px;inset-inline-end:2px;z-index:2}
+.tier-hero img.tier-char{width:86px;height:86px;object-fit:cover;border-radius:24px;flex:none;animation:bob 3s ease-in-out infinite}
+@media(max-width:380px){.owner-card{margin-inline:16px}.owner-card img{width:78px;height:78px}.tier-hero img.tier-char{display:none}}
+@media(prefers-reduced-motion:reduce){.owner-card img,.tier-hero img.tier-char{animation:none!important}}
+</style>
+<style>
+/* ===== full catalog: cuisine chips, chunked lists, favorites, addons ===== */
+.chip-count{font-size:11px;opacity:.75;font-weight:900}
+.cuisine-chips{padding-top:10px}
+.chip.small{height:40px;padding:0 15px;font-size:13px;background:var(--chipbg)}
+.chip.small.on{background:linear-gradient(135deg,var(--yellow),var(--orange));color:#fff}
+.list-sentinel{padding:20px;text-align:center;color:var(--muted);font-weight:800;font-size:13px;min-height:58px}
+.list-sentinel.done{min-height:0}
+.skel-dots{display:inline-flex;gap:6px}
+.skel-dots i{width:9px;height:9px;border-radius:99px;background:var(--yellow);animation:dotLoad 1s ease-in-out infinite}
+.skel-dots i:nth-child(2){animation-delay:.15s}.skel-dots i:nth-child(3){animation-delay:.3s}
+.fav-mark{color:var(--red);font-size:14px;margin-inline-start:6px}
+.store-hero .fav-btn{position:absolute;top:50px;inset-inline-end:74px;z-index:3}
+.fav-btn.on{color:var(--red)}
+.fav-btn.on svg{fill:var(--red)}
+.addon-label{font-family:Cairo;font-weight:900;color:var(--head);font-size:15px;margin-top:20px}
+.addon-row{display:flex;gap:9px;margin-top:11px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.addon-row::-webkit-scrollbar{display:none}
+.addon-chip{flex:none;display:flex;align-items:center;gap:9px;background:var(--chipbg);border:2px solid transparent;border-radius:17px;padding:7px 13px 7px 7px;font-family:Cairo;font-weight:800;font-size:13px;color:var(--head);min-height:52px}
+[dir="rtl"] .addon-chip{padding:7px 7px 7px 13px}
+.addon-chip img{width:38px;height:38px;border-radius:12px;object-fit:cover}
+.addon-chip b{color:var(--orange);font-size:12.5px}
+.addon-chip.on{border-color:var(--orange);background:var(--cream2)}
+.sort-row .sort-btn{font-size:12.5px;padding:0 4px}
+@media(max-width:380px){.sort-row .sort-btn{font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){.skel-dots i{animation:none}}
+</style>
+<style>
+/* ===== 457-store catalog: logo tiers (real logo / logo image / designed mark) ===== */
+.store-logo.is-mark{padding:0;background:none;border:0}
+.store-logo.is-mark .designed-mark{display:block;width:100%;height:100%}
+.store-logo.is-photo{padding:0;background:none}
+.store-logo.is-photo img{width:100%;height:100%;object-fit:cover;padding:0}
+.store-card.is-closed .store-logo.is-mark{filter:grayscale(.85);opacity:.55}
+</style>
+<style>
+/* ===== vector icon system: 24 grid, 1.8 stroke, currentColor ===== */
+.meta .meta-ic{display:inline-flex;color:var(--orange)}
+.meta .meta-ic svg{width:14px;height:14px}
+.fav-mark{display:inline-flex;vertical-align:-2px}
+.fav-mark svg{width:15px;height:15px;fill:var(--red);stroke:var(--red)}
+.notify-open-btn svg{width:16px;height:16px;vertical-align:-3px}
+[data-unpromo] svg,#giftUnapply svg,.voice-del svg{width:15px;height:15px;vertical-align:middle}
+.rev-star-row{display:inline-flex;gap:2px;color:var(--yellow);vertical-align:middle}
+.rev-star-row svg{width:15px;height:15px;fill:currentColor}
+.rev-star-row svg.off{fill:none;color:var(--line)}
+.rev-bar-star{display:inline-flex;align-items:center;gap:3px}
+.rev-bar-star svg{width:11px;height:11px;fill:var(--yellow);color:var(--yellow)}
+.nav-btn.on svg{fill:currentColor;fill-opacity:.22}
+</style>
+<style>
+/* logo sits clean on the scene: no halo/backing box */
+.sp-logo-wrap::before{display:none}
+/* ===== vespa courier: transparent, soft shadow only ===== */
+.sp-courier{width:198px;left:calc(50% - 22px);bottom:5.6%}
+.sp-courier img{filter:drop-shadow(0 16px 14px rgba(62,29,7,.35))}
+.courier-dot{width:98px;transform:translate(-64%,-80%)}
+.courier-dot img{object-fit:contain;border-radius:0;filter:drop-shadow(0 10px 10px rgba(62,29,7,.35))}
+.confirm-mascot{height:168px;object-fit:contain}
+.delivered-vespa{width:150px;display:block;margin:0 auto 4px;filter:drop-shadow(0 14px 12px rgba(62,29,7,.3));animation:bob 2.6s ease-in-out infinite}
+@media(max-width:380px){.sp-courier{width:176px;left:calc(50% - 16px)}.courier-dot{width:86px}}
+@media(max-height:720px){.sp-courier{width:164px;bottom:6.4%}}
+</style>
+<style>
+/* Mostafa 2026-12-23: any brown surface -> light text, never black/dark */
+.promo-banner.p2,.coupon.c2,.gift-preview.d2,.design-btn.d2,.plus-hero,.plus-strip,.fam-wallet,.online-card,.champion,.dip-card,.toast,.queue-pill,#toast,.nav-badge,.share-btn[style*="--brown"]{color:#FFF8E7}
+.promo-banner.p2 h1,.promo-banner.p2 h2,.promo-banner.p2 h3,.promo-banner.p2 p,.coupon.c2 h3,.coupon.c2 p,.gift-preview.d2 .amt,.gift-preview.d2 .to,.gift-preview.d2 .msg,.plus-hero h1,.plus-hero p,.plus-strip h3,.plus-strip p,.fam-wallet p,.online-card h1,.online-card h2,.online-card h3,.online-card p,.champion h3,.champion p,.dip-card h1,.dip-card h2,.dip-card h3,.dip-card p{color:#FFF8E7}
+.topbar h1,.home-head .who b{color:var(--head)}
+.bottom-nav .nav-btn{color:var(--muted)}
+.bottom-nav .nav-btn.on{color:#fff}
+</style>
+
+<style>
+/* contrast audit 2026-12-23: white-on-yellow/orange repeats -> brown ink; dark pill -> cream */
+.action-card .ic,.benefit .ic,.chat-msg.me,.chip.small.on,.fly-dot,.hours-row .today-badge,
+.map-pin,.mini-pin .dot,.notif .ic,.plan-card .tag,.reorder-btn,.rx-upload .ic,.success-pop,
+.tier-badge,.tier-head .cur-badge,.track-acts .support,.voice-hero,.x-ic,.mic-btn,.orb,.voice-orb,
+.store-tab.on .tab-count{color:var(--brown2)!important}
+.phone.dark .chip.on{color:var(--brown2)!important}
+.nav-btn.on .nav-badge{color:var(--brown2)!important}
+.pct-badge{color:#A64A00!important}
+.phone:not(.dark) .open-badge{color:#116B38!important}
+.phone:not(.dark) .open-badge.closed{color:#B4232A!important}
+.phone:not(.dark) .status.done{color:#116B38!important}
+.phone:not(.dark) .status.live,.phone:not(.dark) .role-badge.child{color:#9A4E00!important}
+</style>
+<link rel="stylesheet" href="assets/c5.css">
+<style id="splash-logo-rule">
+/* splash logo rule: Reverse (light) on dark splash, Primary (dark) on light */
+.phone.dark #scr-splash img.sp-logo,body.dark #scr-splash img.sp-logo{content:url("assets/banana-go-logo-reverse.svg?v=master28")}
+.phone.dark #scr-splash .splash-sign,body.dark #scr-splash .splash-sign{content:url("assets/banana-go-logo-reverse.svg?v=master28")}
+body.dark #splash #splashLogo,.dark #splash #splashLogo{content:url("assets/banana-go-logo-reverse.svg?v=master28")}
+#scr-splash .sp-logo .logo-dark{display:none}
+.phone.dark #scr-splash .sp-logo .logo-light,body.dark #scr-splash .sp-logo .logo-light{display:none!important}
+.phone.dark #scr-splash .sp-logo .logo-dark,body.dark #scr-splash .sp-logo .logo-dark{display:block!important}
+</style></head>
+<body>
+<div class="stage">
+  <div class="stage-word">BANANA</div>
+  <div class="stage-side"><b>بنانا</b><p>متاجر الأقصر — مطاعم وسوبر ماركت وكافيهات وصيدليات، توصيل سريع لباب البيت.</p></div>
+  <div class="phone" id="phone">
+    <div class="screens" id="screens"></div>
+    <nav class="bottom-nav hide" id="bottomNav"></nav>
+    <div class="sheet-wrap" id="sheetWrap"></div>
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<script>window.__bnBootDest="home";</script>
+<script src="assets/s1.js"></script>
+<script src="assets/s2.js"></script>
+<script src="assets/s3.js"></script>
+<script src="assets/s4.js"></script>
+<script src="assets/s5.js"></script>
+<script src="assets/s6.js"></script>
+<script src="assets/s7.js"></script>
+
+<link rel="stylesheet" href="assets/c6.css">
+<script src="assets/s8.js"></script>
+<link rel="stylesheet" href="assets/c7.css">
+<script src="assets/s9.js"></script>
+
+<link rel="stylesheet" href="assets/c8.css">
+<style>
+.order-foot{gap:8px}
+.order-foot .when{flex:1 1 84px}
+.order-foot button{padding:0 13px;font-size:12.5px}
+.cart-line .info{grid-row:1}
+.pin small{white-space:normal;max-width:122px;width:max-content;line-height:1.45}
+.stars button{color:#E3CFA3}
+.phone.dark .stars button{color:#5C3A17}
+.phone.dark .stars button.on{color:var(--yellow)}
+</style>
+<style>
+/* ===== closed / busy store states ===== */
+.store-card.is-closed .store-logo img,.store-card.is-closed .store-logo .pharm{filter:grayscale(.85);opacity:.55}
+.store-card.is-closed h3{color:var(--muted)}
+.busy-chip{display:inline-flex;align-items:center;gap:5px;margin-top:6px;background:#FFF3D6;color:#9A5B00;font-size:11.5px;font-weight:800;border-radius:99px;padding:4px 10px}
+.busy-chip svg{width:13px;height:13px}
+.phone.dark .busy-chip{background:#3A2A10;color:#FFC96B}
+.info-chip.busy{background:#FFF3D6;color:#9A5B00;display:inline-flex;align-items:center;gap:5px}
+.info-chip.busy svg{width:13px;height:13px}
+.phone.dark .info-chip.busy{background:#3A2A10;color:#FFC96B}
+.closed-banner .notify-open-btn{margin-top:12px;min-height:46px;padding:0 20px;border-radius:15px;background:var(--brown);color:#fff;font-family:Cairo;font-weight:900;font-size:13.5px;display:inline-flex;align-items:center;gap:8px}
+.closed-banner .notify-open-btn.done{background:var(--green)}
+[dir="ltr"] .store-card .go svg{transform:none}
+[dir="ltr"] .menu-item .chev svg{transform:none}
+[dir="ltr"] .switch::after{transform:none}
+[dir="ltr"] .switch.on::after{transform:translateX(22px)}
+</style>
+<script src="assets/s10.js"></script>
+
+<link rel="stylesheet" href="assets/c9.css">
+<script src="assets/s11.js"></script>
+
+<link rel="stylesheet" href="assets/c10.css">
+<script src="assets/s12.js"></script>
+
+<link rel="stylesheet" href="assets/c11.css">
+
+<link rel="stylesheet" href="assets/c12.css">
+<style>
+/* characters: fully transparent, no white/cream backing anywhere; soft drop-shadow only */
+img[src*="assets/"]{background:transparent!important;filter:drop-shadow(0 10px 10px rgba(92,46,14,.22))}
+.phone.dark img[src*="assets/"]{filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))}
+.av:has(>img),.rev-card .avatar:has(>img),.member.waiting .av:has(>img){background:transparent!important;box-shadow:none!important;border:0}
+.av>img,.rev-card .avatar>img{filter:none}
+.captain img,.mascot-btn,.mascot-btn img{background:transparent!important;box-shadow:none}
+</style>
+<link rel="stylesheet" href="assets/c13.css">
+
+<script src="assets/s13.js"></script>
+<link rel="stylesheet" href="assets/c14.css">
+<script src="assets/s14.js"></script>
+
+<link rel="stylesheet" href="assets/c15.css">
+<link rel="stylesheet" href="assets/c16.css">
+<script src="assets/s15.js"></script>
+<link rel="stylesheet" href="assets/c17.css">
+
+<script src="assets/s16.js"></script>
+
+<link rel="stylesheet" href="assets/c18.css">
+
+<style>
+.banana-install{position:fixed;inset-inline:14px;top:calc(12px + env(safe-area-inset-top,0px));max-width:402px;margin-inline:auto;z-index:95;background:#5C2E0E;color:#FFF3D6;border-radius:18px;padding:12px 14px;display:none;align-items:center;gap:12px;box-shadow:0 18px 40px -14px rgba(58,33,16,.65);font-family:Cairo,Tahoma,Arial,sans-serif;direction:rtl}
+.banana-install.show{display:flex}
+/* the fixed banner must not sit on the login logo: shrink the phone frame below it while shown */
+body:has(.banana-install.show) .phone{margin-top:calc(86px + env(safe-area-inset-top,0px));height:min(932px,calc(var(--vvh,100dvh) - 86px))}
+body:has(.banana-install.show) .phone::before{display:none}
+.banana-install img{width:44px;height:44px;border-radius:12px;flex:none}
+.banana-install .bi-tx{flex:1;min-width:0}
+.banana-install b{display:block;font-size:14px;font-weight:900;line-height:1.5}
+.banana-install span{display:block;font-size:12px;line-height:1.7;color:#F3DFAE}
+.banana-install button{font:inherit;cursor:pointer;border:0}
+.banana-install .bi-go{background:#FFC400;color:#5C2E0E;font-weight:900;font-size:13px;border-radius:12px;padding:10px 16px;flex:none}
+.banana-install .bi-x{background:transparent;color:#F3DFAE;font-size:18px;line-height:1;padding:6px;flex:none}
+.item-thumb{background:#fff!important}.item-thumb img{object-fit:contain!important;transform:none!important;background:#fff}.prod-sheet-img{background:#fff!important}.prod-sheet-img>img.photo,.sugg-card img,.rx-upload img,.addon-chip img,.store-logo.is-photo img,.voice-store .store-logo img,.cat-row .cat-ic img{object-fit:contain!important;transform:none!important;background:#fff!important}</style>
+<script src="assets/s17.js"></script>
+
+<script src="assets/s18.js"></script>
+
+<script src="assets/s19.js"></script>
+
+
+<!-- festive modes v3 (2026-12-29): old SVG scenes/strip/pill removed at Mostafa's request.
+     Holiday mode system + admin control stay via /api/festive; the only decor rendered
+     is the NY2027 photorealistic banner + header decor block below. -->
+<script src="assets/s20.js"></script>
+
+
+
+<!-- NY2027 hero banner + header decor (2026-12-29): shown ONLY while the festive
+     'newyear' mode is active (auto 25 Dec-2 Jan Africa/Cairo, or admin-forced
+     via /api/festive); removed as soon as the mode ends. Banner = every app home + company hero
+     (old + /new/), transparent pine garland + 2027 decor above the header on
+     every surface, reserved space so nothing is covered, light + dark. -->
+<script src="assets/s21.js"></script>
+
+<!-- switch layer (2026-12-30): one admin panel, free<->paid switches, server-saved -->
+<script src="assets/s22.js"></script>
+
+<script src="assets/banana-assistant.js?v=asst1" defer></script>
+</body>
+</html>

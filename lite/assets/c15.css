@@ -1,0 +1,96 @@
+
+/* ===== captain on the road: full character visible everywhere, wheels on asphalt ===== */
+/* shared road band: asphalt + moving dashed centre line (captain faces right, dashes run left) */
+.road-band{
+  position:absolute;left:0;right:0;bottom:0;height:24px;border-radius:12px;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,#FFE9A8 0 18px,transparent 18px 34px) center/34px 4px repeat-x,
+    linear-gradient(180deg,#5C4433,#3A2818);
+  box-shadow:inset 0 2px 0 rgba(255,243,207,.4),inset 0 -2px 0 rgba(0,0,0,.3);
+  animation:roadDash .45s linear infinite;
+}
+@keyframes roadDash{to{background-position:-34px center,0 0}}
+@keyframes captainBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+/* --- home scene: taller stage, road along the Nile, captain fully inside --- */
+.scene-motion{height:152px;overflow:hidden}
+.scene-motion .nile{height:10px;bottom:0}
+.scene-motion .scene-road{bottom:10px;height:30px;border-radius:0;z-index:1}
+.scene-motion .palm{bottom:40px;height:44px;z-index:1}
+.scene-motion .scene-cap{left:14px;right:auto;max-width:calc(100% - 190px)}
+.scene-motion .rider{
+  position:absolute;left:62%;right:auto;bottom:32px;width:104px;height:auto;margin-left:-52px;
+  object-fit:contain;z-index:2;animation:riderSway 2.8s ease-in-out infinite;
+}
+@keyframes riderSway{0%,100%{transform:translateX(-10px) translateY(0)}50%{transform:translateX(10px) translateY(-3px)}}
+
+/* --- tracking: the route itself is a road; helmet never leaves the map --- */
+.track-map{height:252px}
+.route-casing{fill:none;stroke:#E9CE96;stroke-width:29;stroke-linecap:round;opacity:.9}
+.route-road{fill:none;stroke:#43301F;stroke-width:24;stroke-linecap:round}
+.phone.dark .route-casing{stroke:#6B4A26}
+.phone.dark .route-road{stroke:#241708}
+.route-path{
+  fill:none;stroke:#FFE9A8;stroke-width:3.5;stroke-linecap:round;
+  stroke-dasharray:11 10;animation:routeDash .6s linear infinite;
+}
+@keyframes routeDash{to{stroke-dashoffset:-21}}
+.route-done{fill:none;stroke:var(--orange);stroke-width:4.5;stroke-linecap:round}
+.courier-dot{width:80px;height:auto;transform:translate(-50%,-96%);overflow:visible;pointer-events:none}
+.courier-dot img{
+  width:100%;height:auto;object-fit:contain;border-radius:0;display:block;
+  filter:drop-shadow(0 8px 8px rgba(62,29,7,.35));animation:captainBob 1.15s ease-in-out infinite;
+}
+
+/* --- captain card: portrait stands/rides on its own road strip --- */
+.cap-road-wrap{position:relative;flex:none;width:96px;height:88px;overflow:visible}
+.cap-road-wrap .road-band{height:20px;border-radius:10px}
+.captain img.cap-road-img{
+  position:absolute;left:0;right:0;bottom:12px;margin-inline:auto;
+  height:74px;width:auto;max-width:92px;object-fit:contain;background:transparent;
+  border-radius:0;padding:0;animation:captainBob 2.6s ease-in-out infinite;
+}
+
+/* --- confirmation: waving captain on a road band, headroom for the pop --- */
+.confirm-road-wrap{position:relative;display:block;width:min(280px,84%);height:130px;margin:8px auto 0;overflow:visible}
+.confirm-road-wrap .road-band{height:24px;border-radius:12px}
+.confirm-mascot{
+  position:absolute;left:0;right:0;bottom:16px;margin:0 auto;
+  height:104px!important;width:auto;object-fit:contain;border-radius:0;
+  animation:confirmRide .9s var(--spring) .3s both,captainBob 2.6s ease-in-out 1.3s infinite;
+}
+@keyframes confirmRide{0%{transform:translateY(10px) scale(.92);opacity:0}60%{transform:translateY(-6px) scale(1.03);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+
+/* --- delivered / rating: vespa parked on the road, fully visible --- */
+.delivered-road-wrap{position:relative;display:block;width:min(260px,86%);height:166px;margin:0 auto 10px;overflow:visible}
+.delivered-road-wrap .road-band{height:24px;border-radius:12px}
+.delivered-vespa{
+  position:absolute;left:0;right:0;bottom:16px;margin:0 auto;
+  width:138px;height:auto;object-fit:contain;display:block;
+  animation:captainBob 2.6s ease-in-out infinite;
+}
+
+/* --- splash: rider + logo trailer roll in on the same road --- */
+.sp-shadow{display:none}
+.sp-rig::after{
+  content:"";position:absolute;left:-2%;right:-2%;bottom:-24px;height:24px;border-radius:12px;z-index:0;
+  background:
+    repeating-linear-gradient(90deg,#FFE9A8 0 18px,transparent 18px 34px) center/34px 4px repeat-x,
+    linear-gradient(180deg,#5C4433,#3A2818);
+  box-shadow:inset 0 2px 0 rgba(255,243,207,.4),inset 0 -2px 0 rgba(0,0,0,.3);
+  animation:roadDash .45s linear infinite;
+}
+.sp-logo{bottom:1.5%}
+.sp-tow{bottom:7%}
+.sp-rider{object-fit:contain}
+
+@media(max-width:380px){
+  .scene-motion{height:146px}
+  .scene-motion .rider{width:92px;margin-left:-46px;bottom:30px}
+  .courier-dot{width:72px}
+  .cap-road-wrap{width:88px}
+}
+@media(prefers-reduced-motion:reduce){
+  .road-band,.sp-rig::after,.route-path,.scene-motion .rider,.courier-dot img,
+  .captain img.cap-road-img,.confirm-mascot,.delivered-vespa{animation:none!important}
+}

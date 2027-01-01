@@ -1,0 +1,47 @@
+
+/* ===== design QA round 2: AA sweep, crowding, symmetry ===== */
+:root{--muted:#75543A}
+.phone.dark{--muted:#D8B98F}
+/* last white-on-orange/yellow surfaces -> brown text (AA) */
+.reorder-btn,.notif .ic,.fly-dot,.track-acts .support,.chat-msg.me,.tier-badge,
+.chip.small.on,.rx-upload .ic,.orb,.action-card .ic,.map-pin,.success-pop,
+.pin .dot,.phone.dark .chip.on{color:var(--brown2)!important}
+.pin-store .dot{color:#FFF8E7!important} /* brown pin -> light icon */
+.status.live{color:#8A4A00}
+.phone.dark .status.live{color:#FFC46B}
+/* splash road stays inside the frame, symmetric */
+.sp-rig::after{left:.5%;right:.5%}
+/* profile stat cards: one caption line each, equal heights */
+.wallet-card span{white-space:nowrap;font-size:11.5px;min-height:20px}
+/* reorder strip: title breathes beside the button */
+.reorder-strip h3{font-size:14.5px;line-height:1.5}
+/* coupon character never sits under the copy row */
+.coupon img:not(.promo-cart){height:80px}
+.coupon .row{position:relative;z-index:2}
+/* addresses + notifications screens */
+.qa-addr{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:var(--sp-2);align-items:stretch}
+.qa-addr-main{display:flex;align-items:center;gap:var(--sp-3);min-height:96px;padding:var(--sp-4);
+  border-radius:16px;background:var(--card);box-shadow:var(--shadow);text-align:start;min-width:0;
+  border:2.5px solid transparent}
+.qa-addr-main.sel{border-color:var(--yellow)}
+.qa-addr-main .ic{width:44px;height:44px;border-radius:14px;background:var(--cream2);
+  display:grid;place-items:center;color:var(--orange-text);flex:none}
+.qa-addr-main .ic svg{width:20px;height:20px}
+.qa-addr-main .info{flex:1;min-width:0;text-align:start}
+.qa-addr-main h3{font-size:15px;line-height:1.4;color:var(--head)}
+.qa-addr-main p{margin:3px 0 0;color:var(--muted);font-size:12.5px;line-height:1.65}
+.qa-addr-main .def{font-size:11px;font-weight:800;color:var(--success-text);
+  background:#E4F7EC;border-radius:99px;padding:3px 10px;white-space:nowrap;flex:none}
+.phone.dark .qa-addr-main .def{background:#173D27}
+.qa-notif{display:flex;gap:var(--sp-3);align-items:flex-start;padding:var(--sp-4);
+  border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.qa-notif .ic{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--yellow),var(--orange));color:var(--brown2)}
+.qa-notif .ic svg{width:20px;height:20px}
+.qa-notif .info{flex:1;min-width:0;text-align:start}
+.qa-notif h3{font-size:15px;line-height:1.4;color:var(--head)}
+.qa-notif p{margin:3px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+.qa-notif .when{font-size:11.5px;margin-top:5px}
+.qa-notif .copy-chip{margin-top:9px;min-height:44px;padding-inline:16px;border-radius:13px;
+  background:var(--cream2);color:var(--orange-text);font-family:Cairo;font-weight:900;font-size:13px}
+.qa-notif.unread{border:2.5px solid var(--yellow)}

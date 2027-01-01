@@ -1,0 +1,42 @@
+
+/* alignment-audit 2026-12-23 */
+:root{--dock-bottom:calc(var(--nav-h) + var(--sp-4) + 8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cta-wrap:has(+ .cta-wrap){bottom:calc(var(--dock-bottom) + 68px)}
+.phone.has-cta .screen{padding-bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.toast{z-index:125}
+.addon-chip{flex-direction:column;align-items:flex-start;text-align:start;padding:12px;min-height:118px}
+.addon-chip span{width:100%}
+.addon-chip b{margin-top:auto;white-space:nowrap}
+.promo-banner{height:auto;min-height:168px}
+.store-card .meta{flex-wrap:wrap;white-space:normal}
+.feat-card{height:auto;min-height:188px}
+@media(max-width:430px){
+ .item-row:has(.stepper){grid-template-columns:64px minmax(0,1fr)}
+ .item-row:has(.stepper) [data-stepper]{grid-column:2;justify-self:start}
+ .cat-row{flex-direction:column;align-items:flex-start}
+ .cat-row .cat-info h3{min-height:2.5em}
+}
+.design-row,.share-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.phone.has-sticky-cart .screen{padding-bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sticky-cart .tot{white-space:nowrap}
+.loc-btn>span{flex:1;min-width:0}
+.loc-btn b{display:block;position:relative;padding-inline-end:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loc-btn b svg{position:absolute;inset-inline-end:0;top:50%;translate:0 -50%}
+.nav-badge{top:3px;inset-inline-end:calc(50% - 20px)}
+#bnNetBanner{top:calc(96px + env(safe-area-inset-top,0px))!important;inset-inline:12px;border-radius:16px}
+.banana-install .bi-x{min-width:44px;min-height:44px}
+.slot{white-space:normal;line-height:1.3;min-height:48px}
+.invoice td.num{white-space:nowrap;text-align:end;overflow-wrap:normal}
+.plus-hero:has(.plus-status) img.cart{display:none}
+.gift-preview .amt{max-width:64%}
+.fam-wallet b.amt{max-width:68%}
+.stars button{display:grid;place-items:center;padding:0}
+.ss-clear{min-height:32px;width:32px;height:32px}
+.qa-row .chev{display:grid;place-items:center}
+[dir="rtl"] .qa-row .chev svg,[dir="rtl"] #mLogout .ic svg{transform:scaleX(-1)}
+.store-hero .fav-btn{top:48px}
+.cover-stock-chip{bottom:64px}
+.chat-msg,.rev-card p,.voice-transcript{overflow-wrap:anywhere}
+.empty p,.login-hero p,#scr-confirm .sub,.toast,.qa-empty p{text-wrap:balance}
+.chip-count{vertical-align:middle}
+.wallet-card .latin,.splash-top .latin{margin-inline-end:-.24em}
