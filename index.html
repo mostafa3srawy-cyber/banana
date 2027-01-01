@@ -71,6 +71,15 @@
 })();
 </script>
 <script src="assets/logos-data.js"></script>
+<script>/* splash watchdog + offline stores: enter even if server unreachable */
+(function(){function lift(){try{document.body&&document.body.classList.add('app-ready');var s=document.querySelector('.banana-splash');if(s){s.classList.add('is-gone');setTimeout(function(){s.remove()},600)}}catch(e){}}
+setTimeout(lift,2500);setTimeout(lift,4000);setTimeout(lift,6000);
+var of=window.fetch;
+window.fetch=function(u,o){var url=typeof u==='string'?u:(u&&u.url)||'';
+ if(url.indexOf('/api/stores')>=0){return Promise.race([of.call(this,u,o),new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},6000)})]).catch(function(){return of('assets/stores-snapshot.json');});}
+ return of.call(this,u,o);};})();
+</script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <script>
